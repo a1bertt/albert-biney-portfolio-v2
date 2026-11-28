@@ -21,7 +21,7 @@ Do not add Tailwind CSS. Do not introduce utility-first CSS frameworks, componen
 - `src/pages/` contains route files.
 - `src/layouts/BaseLayout.astro` contains the shared page shell, metadata defaults, fixed left-side navigation, and main content frame.
 - `src/content.config.ts` defines Astro content collections.
-- `src/content/work.json` lists every Work item (image or video) in display order.
+- `src/content/work.json` lists every Work item (image or video). The site shows them in random order; file order is the fallback without JavaScript.
 - `scripts/studio/` is the local Work Studio CMS (`npm run dev:studio`, see `docs/work-studio.md`).
 - `src/styles/` contains global styling and design tokens.
 - `src/types/` contains shared TypeScript types.
@@ -49,13 +49,13 @@ Use a fixed left-side vertical navigation system, similar in structure to the Ai
 
 Main page content scrolls vertically to the right of the fixed sidebar. WORK and INFO should both sit within this same fixed-sidebar layout system.
 
-WORK is the homepage. It shows every item from `src/content/work.json` in file order, with no nesting: images open in a viewer, and videos play a muted loop in the grid and open full in the viewer.
+WORK is the homepage. It shows every item from `src/content/work.json`, shuffled into a random order on each visit (file order without JavaScript), with no nesting: images open in a viewer, and videos play a muted loop in the grid and open full in the viewer.
 
 ## Content Rules
 
 Use the `work` content collection for Work data. Each item in `src/content/work.json` is an image (`id`, `type: "image"`, `src`, `alt`) or a video (`id`, `type: "video"`, `src`, optional `preview`, `poster`, `alt`), validated by `src/content.config.ts`. Do not reintroduce projects, categories or nested media.
 
-Do not hard-code item lists in page components; derive them from the collection. Array order is display order.
+Do not hard-code item lists in page components; derive them from the collection. Array order is the studio's editing order and the no-JavaScript fallback; the live grid is shuffled.
 
 Prefer editing Work through the studio (`npm run dev:studio`).
 
