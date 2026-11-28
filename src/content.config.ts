@@ -1,52 +1,33 @@
 import { defineCollection, z } from "astro:content";
-import { glob } from "astro/loaders";
+import { file } from "astro/loaders";
 
 const mediaUrl = z
   .string()
   .url()
-  .regex(/^https:\/\/media\.albertbiney\.com\/(stills|moving-images)\//);
+  .regex(/^https:\/\/media\.albertbiney\.com\/(work|stills|moving-images)\//);
 
-const projects = defineCollection({
-  loader: glob({
-    pattern: "**/*.{md,mdx}",
-    base: "./src/content/projects",
-  }),
-  schema: z.object({
-    title: z.string(),
-    slug: z.string(),
-    year: z.string(),
-    category: z.enum(["stills", "moving-image"]),
-    sortOrder: z.number(),
-    coverImage: mediaUrl,
-    client: z.string().optional(),
-    credits: z
-      .array(
-        z.object({
-          role: z.string(),
-          name: z.string(),
-        })
-      )
-      .optional(),
-    images: z.array(mediaUrl),
-    videos: z
-      .array(
-        z.object({
-          title: z.string().optional(),
-          previewUrl: mediaUrl.optional(),
-          fullVideoUrl: mediaUrl.optional(),
-          streamUrl: mediaUrl.optional(),
-          posterImage: mediaUrl.optional(),
-        })
-      )
-      .optional(),
-    seo: z.object({
-      title: z.string(),
-      description: z.string(),
-      ogImage: mediaUrl,
+// Every image and video on the site is one item in Work. Items appear on the
+// homepage in the order they are listed in src/content/work.json.
+const work = defineCollection({
+  loader: file("src/content/work.json"),
+  schema: z.discriminatedUnion("type", [
+    z.object({
+      type: z.literal("image"),
+      src: mediaUrl,
+      alt: z.string(),
     }),
-  }),
+    z.object({
+      type: z.literal("video"),
+      // Full video, played in the viewer.
+      src: mediaUrl,
+      // Optional shorter loop shown in the grid; defaults to the full video.
+      preview: mediaUrl.optional(),
+      poster: mediaUrl,
+      alt: z.string(),
+    }),
+  ]),
 });
 
 export const collections = {
-  projects,
+  work,
 };

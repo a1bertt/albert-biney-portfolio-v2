@@ -1,0 +1,300 @@
+---
+import type { WorkItem } from "../types/work";
+
+interface Props {
+  items: WorkItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="work-grid-shell" data-work-root>
+  <div class="work-grid" data-work-grid>
+    {
+      items.map((item, index) => (
+        <button
+          class="work-item"
+          type="button"
+          aria-label={`Open ${item.alt}`}
+          data-viewer-type={item.type}
+          data-viewer-src={item.src}
+          data-viewer-alt={item.alt}
+          data-viewer-poster={item.type === "video" ? item.poster : undefined}
+        >
+          {item.type === "video" ? (
+            <video
+              class="work-item__media"
+              src={item.preview ?? item.src}
+              poster={item.poster}
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-hidden="true"
+              data-autoplay
+            />
+          ) : (
+            <img
+              class="work-item__media"
+              src={item.src}
+              alt={item.alt}
+              loading={index < 6 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          )}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="work-viewer" role="dialog" aria-modal="true" aria-label="Work viewer" aria-hidden="true" data-work-viewer hidden>
+    <button class="work-viewer__close" type="button" aria-label="Close viewer" data-viewer-close>Close</button>
+    <button class="work-viewer__nav work-viewer__nav--previous" type="button" aria-label="Previous" data-viewer-previous>
+      Previous
+    </button>
+    <img class="work-viewer__media" src="" alt="" data-viewer-image hidden />
+    <video class="work-viewer__media" controls playsinline data-viewer-video hidden></video>
+    <button class="work-viewer__nav work-viewer__nav--next" type="button" aria-label="Next" data-viewer-next>Next</button>
+  </div>
+</div>
+
+<script>
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll("[data-work-root]").forEach((root) => {
+    const viewer = root.querySelector("[data-work-viewer]");
+    const viewerImage = root.querySelector("[data-viewer-image]");
+    const viewerVideo = root.querySelector("[data-viewer-video]");
+    const closeButton = root.querySelector("[data-viewer-close]");
+    const previousButton = root.querySelector("[data-viewer-previous]");
+    const nextButton = root.querySelector("[data-viewer-next]");
+    const items = Array.from(root.querySelectorAll("[data-viewer-src]")).filter(
+      (item): item is HTMLElement => item instanceof HTMLElement
+    );
+    let activeTrigger: HTMLElement | null = null;
+    let activeIndex = 0;
+
+    if (
+      !(viewer instanceof HTMLElement) ||
+      !(viewerImage instanceof HTMLImageElement) ||
+      !(viewerVideo instanceof HTMLVideoElement)
+    ) {
+      return;
+    }
+
+    // Grid previews play only while on screen, and not at all with reduced motion.
+    const previews = Array.from(root.querySelectorAll("video[data-autoplay]")).filter(
+      (video): video is HTMLVideoElement => video instanceof HTMLVideoElement
+    );
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting && !reduceMotion.matches) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    });
+    previews.forEach((video) => observer.observe(video));
+
+    const setScrollLock = (locked: boolean) => {
+      document.documentElement.classList.toggle("is-lightbox-open", locked);
+      document.body.classList.toggle("is-lightbox-open", locked);
+    };
+
+    const show = (index: number) => {
+      const item = items[index];
+      if (!item) return;
+      activeIndex = index;
+      const src = item.dataset.viewerSrc ?? "";
+      const alt = item.dataset.viewerAlt ?? "";
+
+      viewerVideo.pause();
+      if (item.dataset.viewerType === "video") {
+        viewerImage.hidden = true;
+        viewerImage.removeAttribute("src");
+        viewerVideo.hidden = false;
+        viewerVideo.poster = item.dataset.viewerPoster ?? "";
+        viewerVideo.src = src;
+        viewerVideo.setAttribute("aria-label", alt);
+        viewerVideo.play().catch(() => {});
+      } else {
+        viewerVideo.hidden = true;
+        viewerVideo.removeAttribute("src");
+        viewerVideo.load();
+        viewerImage.hidden = false;
+        viewerImage.src = src;
+        viewerImage.alt = alt;
+      }
+    };
+
+    const navigate = (direction: number) => show((activeIndex + direction + items.length) % items.length);
+
+    const close = () => {
+      viewer.hidden = true;
+      viewer.setAttribute("aria-hidden", "true");
+      viewerVideo.pause();
+      viewerVideo.removeAttribute("src");
+      viewerVideo.load();
+      viewerImage.removeAttribute("src");
+      setScrollLock(false);
+      document.removeEventListener("keydown", handleKeydown);
+      activeTrigger?.focus();
+      activeTrigger = null;
+    };
+
+    function handleKeydown(event: KeyboardEvent) {
+      if (viewer instanceof HTMLElement && viewer.hidden) return;
+      if (event.key === "Escape") close();
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        navigate(1);
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        navigate(-1);
+      }
+    }
+
+    const open = (trigger: HTMLElement, index: number) => {
+      activeTrigger = trigger;
+      show(index);
+      viewer.hidden = false;
+      viewer.setAttribute("aria-hidden", "false");
+      setScrollLock(true);
+      document.addEventListener("keydown", handleKeydown);
+      if (closeButton instanceof HTMLElement) closeButton.focus();
+    };
+
+    items.forEach((item, index) => item.addEventListener("click", () => open(item, index)));
+    closeButton?.addEventListener("click", close);
+    previousButton?.addEventListener("click", () => navigate(-1));
+    nextButton?.addEventListener("click", () => navigate(1));
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer) close();
+    });
+  });
+</script>
+
+<style>
+  :global(html.is-lightbox-open),
+  :global(body.is-lightbox-open) {
+    overflow: hidden;
+  }
+
+  .work-grid {
+    column-count: 3;
+    column-gap: 12px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .work-item {
+    display: block;
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 0;
+    overflow: hidden;
+    break-inside: avoid;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .work-item:focus-visible {
+    outline: 1px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .work-item__media {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .work-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(20px, 4vw, 48px);
+    background: rgba(0, 0, 0, 0.82);
+  }
+
+  .work-viewer[hidden],
+  .work-viewer__media[hidden] {
+    display: none;
+  }
+
+  .work-viewer__media {
+    display: block;
+    max-width: 85vw;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .work-viewer__close,
+  .work-viewer__nav {
+    position: fixed;
+    z-index: 1;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: #ffffff;
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--type-nav-size);
+    letter-spacing: var(--type-letter-spaced);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .work-viewer__close {
+    top: clamp(16px, 3vw, 32px);
+    right: clamp(16px, 3vw, 32px);
+  }
+
+  .work-viewer__nav {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .work-viewer__nav--previous {
+    left: clamp(16px, 3vw, 32px);
+  }
+
+  .work-viewer__nav--next {
+    right: clamp(16px, 3vw, 32px);
+  }
+
+  .work-viewer__close:focus-visible,
+  .work-viewer__nav:focus-visible {
+    outline: 1px solid #ffffff;
+    outline-offset: var(--space-2);
+  }
+
+  @media (max-width: 768px) {
+    .work-grid {
+      column-count: 2;
+      column-gap: 8px;
+    }
+
+    .work-item {
+      margin-bottom: 8px;
+    }
+  }
+
+  @media (max-width: 300px) {
+    .work-grid {
+      column-count: 1;
+    }
+  }
+</style>

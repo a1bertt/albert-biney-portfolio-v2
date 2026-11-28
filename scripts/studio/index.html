@@ -16,122 +16,74 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--font); }
-  button, input, textarea { font: inherit; color: inherit; }
-  button { cursor: pointer; background: none; border: 1px solid var(--text); padding: 7px 14px; letter-spacing: .06em; text-transform: uppercase; font-size: 11px; }
-  button:hover { background: var(--text); color: var(--bg); }
-  button.quiet { border-color: var(--line); }
-  button.danger { border-color: var(--danger); color: var(--danger); }
-  button.danger:hover { background: var(--danger); color: var(--bg); }
-  button:disabled { opacity: .4; cursor: default; background: none; color: inherit; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; background: var(--bg); border: 1px solid var(--line); padding: 3px 8px; letter-spacing: .06em; text-transform: uppercase; font-size: 10px; }
+  button:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+  button:disabled { opacity: .35; cursor: default; background: var(--bg); color: inherit; border-color: var(--line); }
   :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-  .app { display: grid; grid-template-columns: 340px 1fr; min-height: 100vh; }
-  aside { border-right: 1px solid var(--line); padding: 28px 24px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-  main { padding: 28px 40px 80px; max-width: 1100px; }
-  h1 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 4px; }
-  h2 { font-size: 22px; font-weight: 500; margin: 0 0 20px; }
-  h3 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin: 32px 0 12px; color: var(--muted); font-weight: 600; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 20px 32px 16px; }
+  .top { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin: 0; }
   .hint { color: var(--muted); font-size: 12px; }
-  .status { margin: 12px 0 20px; padding: 8px 10px; font-size: 12px; background: var(--soft); }
-  .status.bad { background: #fff1f1; color: var(--danger); }
-  .side-actions { display: flex; gap: 8px; margin-bottom: 16px; }
+  .status { font-size: 12px; color: var(--muted); }
+  .status.bad { color: var(--danger); }
+  .saved { margin-left: auto; font-size: 12px; color: var(--muted); }
 
-  .work-list { list-style: none; margin: 0; padding: 0; }
-  .work-item { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 6px; border: 1px solid transparent; }
-  .work-item.active { border-color: var(--text); }
-  .work-item.dragging { opacity: .35; }
-  .work-item.drop-target { border-top: 2px solid var(--text); }
-  .work-item img { width: 52px; height: 52px; object-fit: cover; background: var(--soft); display: block; }
-  .work-item .open { all: unset; cursor: pointer; display: block; }
-  .work-item .open:focus-visible { outline: 2px solid var(--text); }
-  .work-item .name { font-weight: 600; }
-  .work-item .meta { color: var(--muted); font-size: 12px; }
-  .order { display: flex; flex-direction: column; gap: 2px; }
-  .order button { padding: 0 6px; font-size: 10px; line-height: 16px; border-color: var(--line); }
-
-  .empty { color: var(--muted); padding: 60px 0; }
-  .fields { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
-  .fields .wide { grid-column: 1 / -1; }
-  label { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-  input[type=text], input[type=number], textarea { width: 100%; border: 1px solid var(--line); padding: 8px 10px; background: var(--bg); }
-  input:focus, textarea:focus { border-color: var(--text); outline: none; }
-  textarea { min-height: 64px; resize: vertical; }
-
-  .cover { display: flex; gap: 16px; align-items: flex-end; }
-  .cover img { width: 180px; height: 220px; object-fit: cover; background: var(--soft); display: block; }
-  .cover .placeholder { width: 180px; height: 220px; background: var(--soft); display: grid; place-items: center; color: var(--muted); font-size: 12px; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-  .tile { position: relative; background: var(--soft); }
-  .tile img, .tile video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
-  .tile.dragging { opacity: .35; }
-  .tile.drop-target { outline: 2px solid var(--text); }
-  .tile .bar { display: flex; gap: 4px; padding: 6px; flex-wrap: wrap; }
-  .tile .bar button { padding: 3px 7px; font-size: 10px; border-color: var(--line); background: var(--bg); }
-  .tile .bar button:hover { background: var(--text); color: var(--bg); }
-  .tile .badge { position: absolute; top: 6px; left: 6px; background: var(--text); color: var(--bg); font-size: 10px; padding: 2px 6px; letter-spacing: .08em; text-transform: uppercase; }
-  .tile.pending { display: grid; place-items: center; aspect-ratio: 4 / 5; color: var(--muted); font-size: 12px; text-align: center; padding: 12px; }
-  .tile.failed { color: var(--danger); }
-
-  .drop { border: 1px dashed var(--muted); padding: 22px; text-align: center; color: var(--muted); margin-top: 12px; cursor: pointer; }
+  .drop { display: block; border: 1px dashed var(--muted); padding: 18px; text-align: center; color: var(--muted); margin-top: 14px; cursor: pointer; }
   .drop.over { border-color: var(--text); color: var(--text); background: var(--soft); }
   .drop input { display: none; }
 
-  .video-row { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
-  .video-row video { width: 200px; aspect-ratio: 16 / 9; object-fit: cover; background: var(--soft); display: block; }
-  .video-row .controls { display: flex; flex-direction: column; gap: 8px; }
-  .video-row .buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+  main { padding: 20px 32px 80px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .tile { position: relative; background: var(--soft); display: flex; flex-direction: column; }
+  .tile.dragging { opacity: .35; }
+  .tile.drop-target { outline: 2px solid var(--text); }
+  .tile .media { position: relative; cursor: grab; }
+  .tile img, .tile video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: var(--line); }
+  .tile .num { position: absolute; top: 6px; left: 6px; background: var(--bg); font-size: 10px; padding: 1px 5px; }
+  .tile .kind { position: absolute; top: 6px; right: 6px; background: var(--text); color: var(--bg); font-size: 10px; padding: 1px 6px; letter-spacing: .08em; text-transform: uppercase; }
+  .tile .alt { border: 0; border-top: 1px solid var(--line); padding: 6px 8px; font-size: 12px; background: var(--bg); width: 100%; }
+  .tile .alt:focus { outline: none; box-shadow: inset 0 0 0 1px var(--text); }
+  .tile .bar { display: flex; gap: 4px; padding: 6px; flex-wrap: wrap; }
+  .tile .bar .remove { margin-left: auto; color: var(--danger); }
+  .tile .bar .remove:hover { background: var(--danger); color: var(--bg); border-color: var(--danger); }
   .file-button { position: relative; overflow: hidden; display: inline-block; }
   .file-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .tile.pending { display: grid; place-items: center; aspect-ratio: 4 / 5; color: var(--muted); font-size: 12px; text-align: center; padding: 12px; }
+  .tile.failed { color: var(--danger); }
 
-  .credit-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 8px; }
-
-  .footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); margin-top: 40px; padding: 14px 0; display: flex; gap: 12px; align-items: center; }
-  .footer .spacer { flex: 1; }
-  .toast { position: fixed; right: 20px; bottom: 20px; background: var(--text); color: var(--bg); padding: 10px 14px; font-size: 13px; max-width: 420px; white-space: pre-wrap; z-index: 10; }
+  .toast { position: fixed; right: 20px; bottom: 20px; background: var(--text); color: var(--bg); padding: 10px 14px; font-size: 13px; max-width: 460px; white-space: pre-wrap; z-index: 10; display: flex; gap: 12px; align-items: center; }
   .toast.error { background: var(--danger); }
+  .toast button { background: none; color: inherit; border-color: currentColor; }
 
-  dialog { border: 1px solid var(--text); padding: 24px; max-width: 440px; }
-  dialog::backdrop { background: rgba(0, 0, 0, .3); }
-  dialog .buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
-
-  @media (max-width: 860px) {
-    .app { grid-template-columns: 1fr; }
-    aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
-    main { padding: 24px 16px 80px; }
-    .fields { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 700px) {
+    header, main { padding-left: 16px; padding-right: 16px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   }
 </style>
 </head>
 <body>
-<div class="app">
-  <aside>
+<header>
+  <div class="top">
     <h1>Work Studio</h1>
-    <div class="hint">Albert Biney portfolio</div>
-    <div id="status" class="status">Checking upload setup…</div>
-    <div class="side-actions">
-      <button id="new-work">+ Add work</button>
-    </div>
-    <div class="hint" style="margin-bottom:8px">Drag or use the arrows to set the order on the site.</div>
-    <ul id="work-list" class="work-list"></ul>
-  </aside>
-  <main id="editor"><div class="empty">Pick a piece of work on the left, or add a new one.</div></main>
-</div>
-
-<dialog id="confirm-delete">
-  <h2 style="font-size:18px">Remove this work?</h2>
-  <p>The entry is deleted from the site's content. You can get it back from git until you commit.</p>
-  <label style="text-transform:none;letter-spacing:0;color:var(--text);font-size:14px">
-    <input type="checkbox" id="delete-media"> Also delete its images and videos from R2 (cannot be undone)
-  </label>
-  <div class="buttons">
-    <button class="quiet" value="cancel" id="cancel-delete">Cancel</button>
-    <button class="danger" id="do-delete">Remove</button>
+    <span id="count" class="hint"></span>
+    <span id="status" class="status">Checking upload setup…</span>
+    <span id="saved" class="saved"></span>
   </div>
-</dialog>
+  <label class="drop" id="drop">
+    <input type="file" accept="image/*,video/*" multiple id="file-input">
+    Drop images or videos here, or click to choose. New items go to the top of the Work page.
+  </label>
+  <p class="hint" style="margin:10px 0 0">Drag items (or use the arrows) to set their order on the site. The text under each item is its description for screen readers and search engines. Changes save automatically.</p>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
 
 <script type="module">
-  const state = { entries: [], mediaOrigin: "", current: null, dirty: false, uploads: 0 };
+  const state = { items: [], mediaOrigin: "", uploads: 0 };
   const $ = (selector) => document.querySelector(selector);
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -140,12 +92,19 @@
     return url.startsWith(state.mediaOrigin + "/") ? `/preview/${url.slice(state.mediaOrigin.length + 1)}` : url;
   }
 
-  function toast(message, isError = false) {
+  function toast(message, { error = false, action } = {}) {
+    document.querySelectorAll(".toast").forEach((el) => el.remove());
     const el = document.createElement("div");
-    el.className = `toast${isError ? " error" : ""}`;
-    el.textContent = message;
+    el.className = `toast${error ? " error" : ""}`;
+    el.append(message);
+    if (action) {
+      const button = document.createElement("button");
+      button.textContent = action.label;
+      button.addEventListener("click", () => { el.remove(); action.run(); });
+      el.append(button);
+    }
     document.body.append(el);
-    setTimeout(() => el.remove(), isError ? 7000 : 2500);
+    setTimeout(() => el.remove(), error ? 8000 : action ? 6000 : 2500);
   }
 
   async function api(method, url, body) {
@@ -155,356 +114,138 @@
     return data;
   }
 
-  // ---------- list ----------
+  // ---------- saving ----------
 
-  async function loadEntries() {
-    const data = await api("GET", "/api/entries");
-    state.entries = data.entries;
-    state.mediaOrigin = data.mediaOrigin;
-    renderList();
+  let saveTimer = null;
+  let saving = Promise.resolve();
+  function save(delay = 0) {
+    clearTimeout(saveTimer);
+    $("#saved").textContent = "Saving…";
+    saveTimer = setTimeout(() => {
+      saving = saving.then(async () => {
+        try {
+          await api("PUT", "/api/items", { items: state.items });
+          $("#saved").textContent = "All changes saved";
+        } catch (error) {
+          $("#saved").textContent = "Not saved";
+          toast(error.message, { error: true });
+        }
+      });
+    }, delay);
   }
 
-  function renderList() {
-    const list = $("#work-list");
-    list.innerHTML = state.entries.map((entry, index) => `
-      <li class="work-item${state.current?.file === entry.file ? " active" : ""}" draggable="true" data-file="${esc(entry.file)}">
-        <img src="${esc(preview(entry.data.coverImage))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
-        <button class="open" data-open="${esc(entry.file)}">
-          <div class="name">${esc(entry.data.title)}</div>
-          <div class="meta">${entry.error ? `Can't read: ${esc(entry.error)}` : `${esc(entry.data.year)} · ${(entry.data.videos?.length ? "video" : `${entry.data.images?.length ?? 0} images`)}`}</div>
-        </button>
-        <div class="order">
-          <button data-move="${index}" data-dir="-1" aria-label="Move ${esc(entry.data.title)} up" ${index === 0 ? "disabled" : ""}>▲</button>
-          <button data-move="${index}" data-dir="1" aria-label="Move ${esc(entry.data.title)} down" ${index === state.entries.length - 1 ? "disabled" : ""}>▼</button>
+  // ---------- rendering ----------
+
+  function render() {
+    $("#count").textContent = `${state.items.length} items`;
+    const last = state.items.length - 1;
+    $("#grid").innerHTML = `<span id="pending" style="display:contents"></span>` + state.items.map((item, index) => `
+      <div class="tile" data-index="${index}">
+        <div class="media" draggable="true">
+          ${item.type === "video"
+            ? `<video src="${esc(preview(item.preview || item.src))}" poster="${esc(preview(item.poster))}" muted loop playsinline preload="metadata"></video>`
+            : `<img src="${esc(preview(item.src))}" alt="" loading="lazy">`}
+          <span class="num">${index + 1}</span>
+          ${item.type === "video" ? `<span class="kind">Video</span>` : ""}
         </div>
-      </li>`).join("");
-  }
-
-  $("#work-list").addEventListener("click", (event) => {
-    const open = event.target.closest("[data-open]");
-    if (open) return openEntry(open.dataset.open);
-    const move = event.target.closest("[data-move]");
-    if (move) {
-      const from = Number(move.dataset.move);
-      moveEntry(from, from + Number(move.dataset.dir));
-    }
-  });
-
-  let dragFile = null;
-  $("#work-list").addEventListener("dragstart", (event) => {
-    const item = event.target.closest(".work-item");
-    dragFile = item?.dataset.file;
-    item?.classList.add("dragging");
-  });
-  $("#work-list").addEventListener("dragover", (event) => {
-    event.preventDefault();
-    document.querySelectorAll(".work-item.drop-target").forEach((el) => el.classList.remove("drop-target"));
-    event.target.closest(".work-item")?.classList.add("drop-target");
-  });
-  $("#work-list").addEventListener("drop", (event) => {
-    event.preventDefault();
-    const target = event.target.closest(".work-item");
-    if (!target || !dragFile) return;
-    const from = state.entries.findIndex((entry) => entry.file === dragFile);
-    const to = state.entries.findIndex((entry) => entry.file === target.dataset.file);
-    moveEntry(from, to);
-  });
-  $("#work-list").addEventListener("dragend", () => {
-    dragFile = null;
-    renderList();
-  });
-
-  async function moveEntry(from, to) {
-    if (from === to || to < 0 || to >= state.entries.length) return;
-    const [entry] = state.entries.splice(from, 1);
-    state.entries.splice(to, 0, entry);
-    renderList();
-    try {
-      await api("POST", "/api/reorder", { files: state.entries.map((item) => item.file) });
-      await loadEntries();
-      if (state.current?.file) {
-        const fresh = state.entries.find((item) => item.file === state.current.file);
-        if (fresh && !state.dirty) state.current.sortOrder = fresh.data.sortOrder;
-      }
-      toast("Order saved");
-    } catch (error) {
-      toast(error.message, true);
-      await loadEntries();
-    }
-  }
-
-  // ---------- editor ----------
-
-  function draftFrom(entry) {
-    const data = entry?.data ?? {};
-    return {
-      file: entry?.file ?? null,
-      slug: data.slug ?? "",
-      title: data.title ?? "",
-      year: data.year ?? String(new Date().getFullYear()),
-      sortOrder: data.sortOrder ?? (state.entries.length ? Math.min(...state.entries.map((e) => e.data.sortOrder ?? 0)) - 1 : 1),
-      client: data.client ?? "",
-      description: data.seo?.description ?? "",
-      coverImage: data.coverImage ?? "",
-      images: [...(data.images ?? [])],
-      videos: (data.videos ?? []).map((video) => ({ ...video })),
-      credits: (data.credits ?? []).map((credit) => ({ ...credit })),
-    };
-  }
-
-  function confirmDiscard() {
-    return !state.dirty || confirm("You have unsaved changes. Discard them?");
-  }
-
-  function openEntry(file) {
-    if (!confirmDiscard()) return;
-    const entry = state.entries.find((item) => item.file === file);
-    if (entry?.error) return toast(`Can't open ${file}: ${entry.error}`, true);
-    state.current = draftFrom(entry);
-    state.dirty = false;
-    renderList();
-    renderEditor();
-  }
-
-  $("#new-work").addEventListener("click", () => {
-    if (!confirmDiscard()) return;
-    state.current = draftFrom(null);
-    state.dirty = false;
-    renderList();
-    renderEditor();
-    $("#f-title")?.focus();
-  });
-
-  function markDirty() {
-    state.dirty = true;
-    const save = $("#save");
-    if (save) save.textContent = "Save changes";
-  }
-
-  function renderEditor() {
-    const d = state.current;
-    const editor = $("#editor");
-    if (!d) {
-      editor.innerHTML = `<div class="empty">Pick a piece of work on the left, or add a new one.</div>`;
-      return;
-    }
-    editor.innerHTML = `
-      <h2>${d.file ? esc(d.title) : "New work"}</h2>
-      <div class="fields">
-        <div><label for="f-title">Title</label><input type="text" id="f-title" data-field="title" value="${esc(d.title)}"></div>
-        <div><label for="f-year">Year</label><input type="text" id="f-year" data-field="year" value="${esc(d.year)}"></div>
-        <div><label for="f-client">Client (optional)</label><input type="text" id="f-client" data-field="client" value="${esc(d.client)}"></div>
-        <div class="wide"><label for="f-description">Short description (used for search engines and sharing)</label><textarea id="f-description" data-field="description" placeholder="${esc(d.title || "Title")}.">${esc(d.description)}</textarea></div>
-      </div>
-
-      <h3>Cover</h3>
-      <div class="cover">
-        ${d.coverImage ? `<img src="${esc(preview(d.coverImage))}" alt="Cover">` : `<div class="placeholder">No cover yet</div>`}
-        <div>
-          <span class="file-button"><button>${d.coverImage ? "Replace cover" : "Upload cover"}</button><input type="file" accept="image/*" id="cover-input"></span>
-          <p class="hint">Or use “Make cover” on any image below.</p>
+        <input class="alt" type="text" value="${esc(item.alt)}" placeholder="Describe this ${item.type}" aria-label="Description for item ${index + 1}" data-alt="${index}">
+        <div class="bar">
+          <button data-move="${index}" data-to="0" aria-label="Move to start" ${index === 0 ? "disabled" : ""}>⇤</button>
+          <button data-move="${index}" data-to="${index - 1}" aria-label="Move earlier" ${index === 0 ? "disabled" : ""}>◀</button>
+          <button data-move="${index}" data-to="${index + 1}" aria-label="Move later" ${index === last ? "disabled" : ""}>▶</button>
+          ${item.type === "video" ? `<span class="file-button"><button tabindex="-1">${item.preview ? "Change loop" : "Add loop"}</button><input type="file" accept="video/*" data-preview="${index}" aria-label="Upload a shorter preview loop for this video"></span>` : ""}
+          <button class="remove" data-remove="${index}">Remove</button>
         </div>
-      </div>
-
-      <h3>Images (${d.images.length})</h3>
-      <div class="grid" id="image-grid">
-        ${d.images.map((url, index) => `
-          <div class="tile" draggable="true" data-index="${index}">
-            ${url === d.coverImage ? `<span class="badge">Cover</span>` : ""}
-            <img src="${esc(preview(url))}" alt="Image ${index + 1}" loading="lazy">
-            <div class="bar">
-              <button data-img-move="${index}" data-dir="-1" aria-label="Move earlier" ${index === 0 ? "disabled" : ""}>◀</button>
-              <button data-img-move="${index}" data-dir="1" aria-label="Move later" ${index === d.images.length - 1 ? "disabled" : ""}>▶</button>
-              <button data-img-cover="${index}">Make cover</button>
-              <button data-img-remove="${index}">Remove</button>
-            </div>
-          </div>`).join("")}
-        <span id="image-pending" style="display:contents"></span>
-      </div>
-      <label class="drop" id="image-drop">
-        <input type="file" accept="image/*" multiple id="image-input">
-        Drop images here, or click to choose. They're resized to 1600px and uploaded.
-      </label>
-
-      <h3>Videos (${d.videos.length})</h3>
-      <div id="video-list">
-        ${d.videos.map((video, index) => `
-          <div class="video-row">
-            <video src="${esc(preview(video.previewUrl || video.fullVideoUrl))}" poster="${esc(preview(video.posterImage))}" muted loop playsinline controls preload="metadata"></video>
-            <div class="controls">
-              <div><label>Video title (optional)</label><input type="text" data-video-title="${index}" value="${esc(video.title)}"></div>
-              <div class="hint">${video.previewUrl && video.previewUrl !== video.fullVideoUrl ? "Has a separate preview clip." : "The full video is also used as the preview."}</div>
-              <div class="buttons">
-                <span class="file-button"><button class="quiet">Replace full video</button><input type="file" accept="video/*" data-video-full="${index}"></span>
-                <span class="file-button"><button class="quiet">${video.previewUrl && video.previewUrl !== video.fullVideoUrl ? "Replace" : "Add"} preview clip</button><input type="file" accept="video/*" data-video-preview="${index}"></span>
-                ${video.posterImage ? `<button class="quiet" data-video-poster-cover="${index}">Use frame as cover</button>` : ""}
-                <button class="danger" data-video-remove="${index}">Remove video</button>
-              </div>
-            </div>
-          </div>`).join("")}
-        <div id="video-pending"></div>
-      </div>
-      <label class="drop" id="video-drop">
-        <input type="file" accept="video/*" multiple id="video-input">
-        Drop a video here, or click to choose. It's compressed to 1280px MP4 and uploaded.
-      </label>
-
-      <h3>Credits (optional)</h3>
-      <div id="credits">
-        ${d.credits.map((credit, index) => `
-          <div class="credit-row">
-            <input type="text" placeholder="Role" aria-label="Role" data-credit-role="${index}" value="${esc(credit.role)}">
-            <input type="text" placeholder="Name" aria-label="Name" data-credit-name="${index}" value="${esc(credit.name)}">
-            <button class="quiet" data-credit-remove="${index}" aria-label="Remove credit">×</button>
-          </div>`).join("")}
-      </div>
-      <button class="quiet" id="add-credit">+ Add credit</button>
-
-      <div class="footer">
-        <button id="save">${state.dirty ? "Save changes" : d.file ? "Saved" : "Create work"}</button>
-        ${d.file ? `<span class="hint">${esc(d.file)}</span>` : `<span class="hint">Uploads go live on R2 straight away; the work appears on the site once you save, commit and push.</span>`}
-        <span class="spacer"></span>
-        ${d.file ? `<button class="danger" id="delete">Remove work</button>` : ""}
-      </div>`;
-    wireEditor();
+      </div>`).join("");
+    document.querySelectorAll(".tile video").forEach((video) => {
+      video.addEventListener("mouseenter", () => video.play().catch(() => {}));
+      video.addEventListener("mouseleave", () => video.pause());
+    });
   }
 
-  function wireEditor() {
-    const d = state.current;
-    const editor = $("#editor");
-
-    editor.querySelectorAll("[data-field]").forEach((input) => input.addEventListener("input", () => {
-      d[input.dataset.field] = input.value;
-      markDirty();
-    }));
-    editor.querySelectorAll("[data-video-title]").forEach((input) => input.addEventListener("input", () => {
-      d.videos[Number(input.dataset.videoTitle)].title = input.value;
-      markDirty();
-    }));
-    editor.querySelectorAll("[data-credit-role], [data-credit-name]").forEach((input) => input.addEventListener("input", () => {
-      const index = Number(input.dataset.creditRole ?? input.dataset.creditName);
-      d.credits[index][input.dataset.creditRole !== undefined ? "role" : "name"] = input.value;
-      markDirty();
-    }));
-
-
-    // Image tiles: drag to reorder.
-    let dragIndex = null;
-    const grid = $("#image-grid");
-    grid.addEventListener("dragstart", (event) => {
-      const tile = event.target.closest(".tile[data-index]");
-      if (!tile) return;
-      dragIndex = Number(tile.dataset.index);
-      tile.classList.add("dragging");
-    });
-    grid.addEventListener("dragover", (event) => {
-      if (dragIndex === null) return;
-      event.preventDefault();
-      grid.querySelectorAll(".drop-target").forEach((el) => el.classList.remove("drop-target"));
-      event.target.closest(".tile[data-index]")?.classList.add("drop-target");
-    });
-    grid.addEventListener("drop", (event) => {
-      const tile = event.target.closest(".tile[data-index]");
-      if (dragIndex === null || !tile) return;
-      event.preventDefault();
-      const [moved] = d.images.splice(dragIndex, 1);
-      d.images.splice(Number(tile.dataset.index), 0, moved);
-      dragIndex = null;
-      markDirty();
-      renderEditor();
-    });
-    grid.addEventListener("dragend", () => { dragIndex = null; grid.querySelectorAll(".dragging, .drop-target").forEach((el) => el.classList.remove("dragging", "drop-target")); });
-
-    wireDrop($("#image-drop"), $("#image-input"), (files) => uploadMany(files, "image"));
-    wireDrop($("#video-drop"), $("#video-input"), (files) => uploadMany(files, "video"));
-    $("#cover-input").addEventListener("change", (event) => event.target.files[0] && uploadMany([event.target.files[0]], "cover"));
-    editor.querySelectorAll("[data-video-full], [data-video-preview]").forEach((input) => input.addEventListener("change", async () => {
-      const file = input.files[0];
-      if (!file) return;
-      const index = Number(input.dataset.videoFull ?? input.dataset.videoPreview);
-      const isFull = input.dataset.videoFull !== undefined;
-      const result = await uploadOne(file, "video", $("#video-pending"));
-      if (!result) return;
-      const video = d.videos[index];
-      if (isFull) {
-        const previewWasFull = !video.previewUrl || video.previewUrl === video.fullVideoUrl;
-        video.fullVideoUrl = result.url;
-        if (previewWasFull) video.previewUrl = result.url;
-        video.posterImage = result.posterImage;
-      } else {
-        video.previewUrl = result.url;
-      }
-      markDirty();
-      renderEditor();
-    }));
+  function move(from, to) {
+    if (to < 0 || to >= state.items.length || from === to) return;
+    const [item] = state.items.splice(from, 1);
+    state.items.splice(to, 0, item);
+    render();
+    save();
   }
 
-  $("#editor").addEventListener("click", (event) => {
-    const d = state.current;
-    if (!d) return;
-      const t = event.target.closest("button");
-      if (!t) return;
-      const ds = t.dataset;
-      const rerender = () => { markDirty(); renderEditor(); };
-      if (ds.imgMove !== undefined) {
-        const from = Number(ds.imgMove), to = from + Number(ds.dir);
-        [d.images[from], d.images[to]] = [d.images[to], d.images[from]];
-        rerender();
-      } else if (ds.imgCover !== undefined) {
-        d.coverImage = d.images[Number(ds.imgCover)];
-        rerender();
-      } else if (ds.imgRemove !== undefined) {
-        d.images.splice(Number(ds.imgRemove), 1);
-        rerender();
-      } else if (ds.videoRemove !== undefined) {
-        d.videos.splice(Number(ds.videoRemove), 1);
-        rerender();
-      } else if (ds.videoPosterCover !== undefined) {
-        d.coverImage = d.videos[Number(ds.videoPosterCover)].posterImage;
-        rerender();
-      } else if (ds.creditRemove !== undefined) {
-        d.credits.splice(Number(ds.creditRemove), 1);
-        rerender();
-      } else if (t.id === "add-credit") {
-        d.credits.push({ role: "", name: "" });
-        rerender();
-      } else if (t.id === "save") {
-        save();
-      } else if (t.id === "delete") {
-        $("#delete-media").checked = false;
-        $("#confirm-delete").showModal();
-      }
+  $("#grid").addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.dataset.move !== undefined) move(Number(button.dataset.move), Number(button.dataset.to));
+    if (button.dataset.remove !== undefined) {
+      const index = Number(button.dataset.remove);
+      const [removed] = state.items.splice(index, 1);
+      render();
+      save();
+      toast(`Removed item ${index + 1}.`, { action: { label: "Undo", run: () => { state.items.splice(index, 0, removed); render(); save(); } } });
+    }
   });
 
-  function wireDrop(zone, input, onFiles) {
-    input.addEventListener("change", () => { onFiles([...input.files]); input.value = ""; });
-    zone.addEventListener("dragover", (event) => {
-      if (!event.dataTransfer?.types.includes("Files")) return;
-      event.preventDefault();
-      zone.classList.add("over");
-    });
-    zone.addEventListener("dragleave", () => zone.classList.remove("over"));
-    zone.addEventListener("drop", (event) => {
-      if (!event.dataTransfer?.files.length) return;
-      event.preventDefault();
-      zone.classList.remove("over");
-      onFiles([...event.dataTransfer.files]);
-    });
+  $("#grid").addEventListener("input", (event) => {
+    const input = event.target.closest("[data-alt]");
+    if (!input) return;
+    state.items[Number(input.dataset.alt)].alt = input.value;
+    save(600);
+  });
+
+  $("#grid").addEventListener("change", async (event) => {
+    const input = event.target.closest("[data-preview]");
+    if (!input?.files[0]) return;
+    const item = state.items[Number(input.dataset.preview)];
+    const result = await upload(input.files[0], "preview");
+    if (!result) return;
+    item.preview = result.url;
+    render();
+    save();
+    toast("Preview loop added");
+  });
+
+  // Drag to reorder.
+  let dragIndex = null;
+  $("#grid").addEventListener("dragstart", (event) => {
+    const tile = event.target.closest(".tile[data-index]");
+    if (!tile) return;
+    dragIndex = Number(tile.dataset.index);
+    tile.classList.add("dragging");
+    event.dataTransfer.effectAllowed = "move";
+  });
+  $("#grid").addEventListener("dragover", (event) => {
+    if (dragIndex === null) return;
+    event.preventDefault();
+    document.querySelectorAll(".drop-target").forEach((el) => el.classList.remove("drop-target"));
+    event.target.closest(".tile[data-index]")?.classList.add("drop-target");
+  });
+  $("#grid").addEventListener("drop", (event) => {
+    const tile = event.target.closest(".tile[data-index]");
+    if (dragIndex === null || !tile) return;
+    event.preventDefault();
+    const from = dragIndex;
+    dragIndex = null;
+    move(from, Number(tile.dataset.index));
+  });
+  $("#grid").addEventListener("dragend", () => {
+    dragIndex = null;
+    document.querySelectorAll(".dragging, .drop-target").forEach((el) => el.classList.remove("dragging", "drop-target"));
+  });
+
+  // ---------- uploads ----------
+
+  function altFromName(name) {
+    const base = name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+    return base ? base.charAt(0).toUpperCase() + base.slice(1) : "";
   }
 
-  async function uploadOne(file, kind, pendingHost) {
-    const d = state.current;
-    if (!d.title.trim() && !d.slug) {
-      toast("Give the work a title first, so its files get a sensible folder name.", true);
-      return null;
-    }
+  async function upload(file, kind) {
     const tile = document.createElement("div");
     tile.className = "tile pending";
     tile.textContent = `Processing ${file.name}…`;
-    pendingHost?.append(tile);
+    $("#pending")?.append(tile);
     state.uploads += 1;
     try {
-      const params = new URLSearchParams({ kind, name: file.name, slug: d.slug || "", title: d.title });
+      const params = new URLSearchParams({ name: file.name, kind });
       const res = await fetch(`/api/upload?${params}`, { method: "POST", body: file });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
@@ -513,81 +254,65 @@
     } catch (error) {
       tile.classList.add("failed");
       tile.textContent = `${file.name} failed: ${error.message}`;
-      toast(error.message, true);
+      toast(error.message, { error: true });
       return null;
     } finally {
       state.uploads -= 1;
     }
   }
 
-  async function uploadMany(files, kind) {
-    const d = state.current;
-    const host = kind === "video" ? $("#video-pending") : $("#image-pending");
-    // Upload two at a time; keep the chosen order.
+  async function addFiles(files) {
+    // Two at a time; the chosen order is kept and the whole batch goes to the top.
     const results = new Array(files.length);
     let next = 0;
     await Promise.all([0, 1].map(async () => {
       while (next < files.length) {
         const index = next++;
-        results[index] = await uploadOne(files[index], kind, host);
+        results[index] = await upload(files[index], "item");
       }
     }));
-    if (state.current !== d) return;
-    for (const result of results.filter(Boolean)) {
-      if (kind === "cover") d.coverImage = result.url;
-      else if (kind === "image") d.images.push(result.url);
-      else d.videos.push({ previewUrl: result.url, fullVideoUrl: result.url, posterImage: result.posterImage });
-      if (!d.coverImage) d.coverImage = kind === "video" ? result.posterImage : result.url;
-    }
-    if (results.some(Boolean)) {
-      markDirty();
-      renderEditor();
-      toast(`${results.filter(Boolean).length} uploaded. Remember to save.`);
-    }
+    const added = results.flatMap((result, index) => {
+      if (!result) return [];
+      const alt = altFromName(files[index].name);
+      return result.type === "video"
+        ? [{ id: result.id, type: "video", src: result.url, poster: result.poster, alt }]
+        : [{ id: result.id, type: "image", src: result.url, alt }];
+    });
+    if (!added.length) return;
+    state.items.unshift(...added);
+    render();
+    save();
+    toast(`Added ${added.length} ${added.length === 1 ? "item" : "items"}. Check the descriptions under each one.`);
   }
 
-  async function save() {
-    if (state.uploads > 0) return toast("Wait for uploads to finish first.", true);
-    try {
-      const saved = await api("POST", "/api/entries", state.current);
-      state.dirty = false;
-      await loadEntries();
-      const entry = state.entries.find((item) => item.file === saved.file);
-      state.current = draftFrom(entry);
-      renderList();
-      renderEditor();
-      toast(`Saved ${saved.file}`);
-    } catch (error) {
-      toast(error.message, true);
-    }
-  }
-
-  $("#cancel-delete").addEventListener("click", () => $("#confirm-delete").close());
-  $("#do-delete").addEventListener("click", async () => {
-    const file = state.current.file;
-    const media = $("#delete-media").checked ? "1" : "0";
-    $("#confirm-delete").close();
-    try {
-      const result = await api("DELETE", `/api/entries?file=${encodeURIComponent(file)}&media=${media}`);
-      state.current = null;
-      state.dirty = false;
-      await loadEntries();
-      renderEditor();
-      toast(result.failures.length ? `Removed. Some R2 files could not be deleted:\n${result.failures.join("\n")}` : `Removed ${file}${media === "1" ? ` and ${result.deletedMedia} media files` : ""}`, result.failures.length > 0);
-    } catch (error) {
-      toast(error.message, true);
-    }
+  const drop = $("#drop");
+  const fileInput = $("#file-input");
+  fileInput.addEventListener("change", () => { addFiles([...fileInput.files]); fileInput.value = ""; });
+  drop.addEventListener("dragover", (event) => {
+    if (!event.dataTransfer?.types.includes("Files")) return;
+    event.preventDefault();
+    drop.classList.add("over");
+  });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (event) => {
+    if (!event.dataTransfer?.files.length) return;
+    event.preventDefault();
+    drop.classList.remove("over");
+    addFiles([...event.dataTransfer.files]);
   });
 
-  window.addEventListener("beforeunload", (event) => { if (state.dirty || state.uploads) event.preventDefault(); });
+  window.addEventListener("beforeunload", (event) => { if (state.uploads) event.preventDefault(); });
 
   api("GET", "/api/status").then((status) => {
-    const el = $("#status");
-    el.textContent = status.message;
-    el.classList.toggle("bad", !status.ok);
+    $("#status").textContent = status.message;
+    $("#status").classList.toggle("bad", !status.ok);
   }).catch(() => { $("#status").textContent = "Could not check upload setup."; });
 
-  loadEntries().catch((error) => toast(error.message, true));
+  api("GET", "/api/items").then((data) => {
+    state.items = data.items;
+    state.mediaOrigin = data.mediaOrigin;
+    render();
+  }).catch((error) => toast(error.message, { error: true }));
 </script>
 </body>
 </html>

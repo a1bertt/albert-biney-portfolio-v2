@@ -9,7 +9,7 @@ const {
 
 const resolvedOgImage = ogImage ? new URL(ogImage, Astro.site ?? Astro.url).toString() : undefined;
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isWork = currentPath === "/" || currentPath.startsWith("/work/");
+const isWork = currentPath === "/";
 const isInfo = currentPath === "/info";
 ---
 
