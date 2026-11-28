@@ -4,6 +4,7 @@ dist/
 .astro/
 # local Cloudflare runtime state
 .wrangler/
+.studio/
 
 # dependencies
 node_modules/
