@@ -198,16 +198,15 @@ const { items } = Astro.props;
   }
 
   .work-grid {
+    --work-gutter: clamp(16px, 2vw, 40px);
     column-count: 3;
-    column-gap: 12px;
-    max-width: 1280px;
-    margin: 0 auto;
+    column-gap: var(--work-gutter);
   }
 
   .work-item {
     display: block;
     width: 100%;
-    margin: 0 0 12px;
+    margin: 0 0 var(--work-gutter);
     padding: 0;
     overflow: hidden;
     break-inside: avoid;
