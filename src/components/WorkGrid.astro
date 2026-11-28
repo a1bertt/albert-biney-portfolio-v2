@@ -46,6 +46,20 @@ const { items } = Astro.props;
       ))
     }
   </div>
+  <script is:inline>
+    // Shuffle on every visit; inline so it runs before first paint. Without JS, work.json order shows.
+    (function () {
+      var grid = document.currentScript.previousElementSibling;
+      var items = Array.prototype.slice.call(grid.children);
+      for (var i = items.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var swap = items[i];
+        items[i] = items[j];
+        items[j] = swap;
+      }
+      items.forEach(function (item) { grid.appendChild(item); });
+    })();
+  </script>
 
   <div class="work-viewer" role="dialog" aria-modal="true" aria-label="Work viewer" aria-hidden="true" data-work-viewer hidden>
     <button class="work-viewer__close" type="button" aria-label="Close viewer" data-viewer-close>Close</button>

@@ -10,7 +10,7 @@ Then open http://localhost:4330. Run `npm run dev` in another terminal to previe
 
 ## How Work is stored
 
-Every image and video on the site is a single item on the Work page. There are no projects, categories or sub-pages. The items live in `src/content/work.json`, in the order they appear on the site:
+Every image and video on the site is a single item on the Work page. There are no projects, categories or sub-pages. The items live in `src/content/work.json`. The live site shuffles them into a random order on every visit; the file order is only the studio's editing order and what shows if JavaScript is off:
 
 ```json
 { "id": "isaac-01", "type": "image", "src": "https://media.albertbiney.com/...", "alt": "Isaac, image 1" }
@@ -33,7 +33,7 @@ The studio shows a warning at the top if wrangler is not signed in.
 
 - **Add**: drop images or videos onto the box at the top (or click it). Images are resized to 1600px JPEGs; videos are compressed to 1280px H.264 MP4 and get a poster frame. Files go to `work/` on R2 and the new items appear at the top of the Work page.
 - **Describe**: the text under each item is its alt text. It starts as the file name, so replace it with a short description.
-- **Reorder**: drag items, or use the arrows (⇤ moves an item to the start).
+- **Reorder**: drag items, or use the arrows (⇤ moves an item to the start). This sets the file order only; the live site shows items in random order.
 - **Remove**: "Remove" takes the item off the site. Undo is offered for a few seconds. The file stays on R2.
 - **Preview loop**: on a video, "Add loop" uploads a shorter clip to play in the grid.
 
