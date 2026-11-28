@@ -1,5 +1,11 @@
 [
   {
+    "id": "papa-04",
+    "type": "image",
+    "src": "https://media.albertbiney.com/stills/papa/proxies/04.jpg",
+    "alt": "Papa, image 4"
+  },
+  {
     "id": "jade-video",
     "type": "video",
     "src": "https://media.albertbiney.com/moving-images/jade/proxies/full.mp4",
@@ -26,22 +32,10 @@
     "alt": "Papa, image 3"
   },
   {
-    "id": "papa-04",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/papa/proxies/04.jpg",
-    "alt": "Papa, image 4"
-  },
-  {
     "id": "papa-05",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/papa/proxies/05.jpg",
     "alt": "Papa, image 5"
-  },
-  {
-    "id": "papa-06",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/papa/proxies/06.jpg",
-    "alt": "Papa, image 6"
   },
   {
     "id": "ayak-01",
@@ -346,12 +340,6 @@
     "alt": "Zikry, image 10"
   },
   {
-    "id": "isaac-01",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/isaac/proxies/01.jpg",
-    "alt": "Isaac, image 1"
-  },
-  {
     "id": "isaac-03",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/isaac/proxies/03.jpg",
@@ -404,12 +392,6 @@
     "type": "image",
     "src": "https://media.albertbiney.com/stills/annabella/proxies/03.jpg",
     "alt": "Annabella, image 3"
-  },
-  {
-    "id": "annabella-04",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/annabella/proxies/04.jpg",
-    "alt": "Annabella, image 4"
   },
   {
     "id": "eunsol-01",
