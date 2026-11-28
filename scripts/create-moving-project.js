@@ -388,7 +388,7 @@ async function main() {
         posterImage: posterImageProxy,
         contentFile: path.relative(process.cwd(), contentPath),
         contentCreatedOrUpdated: !contentExists || options.updateContent,
-        route: `/moving-images/moving-${projectName}`,
+        route: `/work/moving-${projectName}`,
       },
       null,
       2
