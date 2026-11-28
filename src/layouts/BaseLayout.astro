@@ -32,16 +32,10 @@ const isInfo = currentPath === "/info";
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <aside class="site-sidebar" aria-label="Site navigation">
-      <a href="/" class="site-name">ALBERT BINEY</a>
+      <a href="/" class="site-name" aria-current={isWork ? "page" : undefined}>ALBERT BINEY</a>
 
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/" aria-current={isWork ? "page" : undefined}>WORK</a>
         <a href="/info" aria-current={isInfo ? "page" : undefined}>INFO</a>
-      </nav>
-
-      <nav class="site-utility" aria-label="Social and contact links">
-        <a href="mailto:albertbineyphoto@gmail.com">Email</a>
-        <a href="https://www.instagram.com/akmvisuals">Instagram</a>
       </nav>
     </aside>
 

@@ -61,14 +61,18 @@ const { items } = Astro.props;
     })();
   </script>
 
-  <div class="work-viewer" role="dialog" aria-modal="true" aria-label="Work viewer" aria-hidden="true" data-work-viewer hidden>
-    <button class="work-viewer__close" type="button" aria-label="Close viewer" data-viewer-close>Close</button>
+  <div class="work-viewer" role="dialog" aria-modal="true" aria-label="Work viewer" aria-hidden="true" tabindex="-1" data-work-viewer hidden>
+    <button class="work-viewer__close" type="button" aria-label="Close viewer" data-viewer-close>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" /></svg>
+    </button>
     <button class="work-viewer__nav work-viewer__nav--previous" type="button" aria-label="Previous" data-viewer-previous>
-      Previous
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 4l-8 8 8 8" /></svg>
     </button>
     <img class="work-viewer__media" src="" alt="" data-viewer-image hidden />
     <video class="work-viewer__media" controls playsinline data-viewer-video hidden></video>
-    <button class="work-viewer__nav work-viewer__nav--next" type="button" aria-label="Next" data-viewer-next>Next</button>
+    <button class="work-viewer__nav work-viewer__nav--next" type="button" aria-label="Next" data-viewer-next>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 4l8 8-8 8" /></svg>
+    </button>
   </div>
 </div>
 
@@ -178,7 +182,8 @@ const { items } = Astro.props;
       viewer.setAttribute("aria-hidden", "false");
       setScrollLock(true);
       document.addEventListener("keydown", handleKeydown);
-      if (closeButton instanceof HTMLElement) closeButton.focus();
+      // Focus the viewer, not the X, so a mouse click does not draw a focus box; Tab reaches the X.
+      viewer.focus();
     };
 
     items.forEach((item, index) => item.addEventListener("click", () => open(item, index)));
@@ -198,16 +203,21 @@ const { items } = Astro.props;
   }
 
   .work-grid {
-    column-count: 3;
-    column-gap: 12px;
-    max-width: 1280px;
-    margin: 0 auto;
+    --work-gutter: 6px;
+    column-count: 2;
+    column-gap: var(--work-gutter);
+  }
+
+  @media (min-width: 1500px) {
+    .work-grid {
+      column-count: 3;
+    }
   }
 
   .work-item {
     display: block;
     width: 100%;
-    margin: 0 0 12px;
+    margin: 0 0 var(--work-gutter);
     padding: 0;
     overflow: hidden;
     break-inside: avoid;
@@ -241,6 +251,10 @@ const { items } = Astro.props;
     background: rgba(0, 0, 0, 0.82);
   }
 
+  .work-viewer:focus {
+    outline: none;
+  }
+
   .work-viewer[hidden],
   .work-viewer__media[hidden] {
     display: none;
@@ -259,16 +273,23 @@ const { items } = Astro.props;
   .work-viewer__nav {
     position: fixed;
     z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
     padding: 0;
     background: transparent;
     border: 0;
     color: #ffffff;
     cursor: pointer;
-    font: inherit;
-    font-size: var(--type-nav-size);
-    letter-spacing: var(--type-letter-spaced);
-    line-height: 1;
-    text-transform: uppercase;
+  }
+
+  .work-viewer__close svg,
+  .work-viewer__nav svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
   }
 
   .work-viewer__close {
@@ -292,17 +313,12 @@ const { items } = Astro.props;
   .work-viewer__close:focus-visible,
   .work-viewer__nav:focus-visible {
     outline: 1px solid #ffffff;
-    outline-offset: var(--space-2);
+    outline-offset: 0;
   }
 
   @media (max-width: 768px) {
     .work-grid {
       column-count: 2;
-      column-gap: 8px;
-    }
-
-    .work-item {
-      margin-bottom: 8px;
     }
   }
 
