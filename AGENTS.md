@@ -4,7 +4,7 @@
 
 This repository is the Astro implementation of Albert Biney's portfolio platform: a minimal, editorial, image-first photography website for stills and moving-image work. The site should feel restrained, precise, and visually confident, with the interface acting as a quiet frame for the work rather than a decorative brand layer.
 
-The homepage is the stills index. There is no separate marketing landing page in V1.
+The homepage is the WORK index, showing stills and moving-image projects together. There is no separate marketing landing page in V1.
 
 ## Tech Stack
 
@@ -33,13 +33,13 @@ Use lowercase hyphenated names for new files and folders.
 
 Maintain these public routes:
 
-- `/` for the STILLS index and homepage
-- `/moving-images` for the moving-image index
+- `/` for the WORK index and homepage (stills and moving images together)
 - `/info` for biography, contact, and professional context
-- `/work/[slug]` for stills project pages
-- `/moving-images/[slug]` for moving-image project pages
+- `/work/[slug]` for every project page, stills or moving image
 
-Keep navigation labels concise and uppercase: `STILLS`, `MOVING IMAGES`, `INFO`.
+The old `/moving-images` and `/moving-images/[slug]` routes redirect to `/` and `/work/[slug]` (see `astro.config.mjs`).
+
+Keep navigation labels concise and uppercase: `WORK`, `INFO`.
 
 ## Layout Direction
 
@@ -47,9 +47,9 @@ Use a fixed left-side vertical navigation system, similar in structure to the Ai
 
 `ALBERT BINEY` should sit at the top left as the site identity. The primary page links should sit vertically below the identity on the left side. Social or contact links may sit near the lower left when useful.
 
-Main page content scrolls vertically to the right of the fixed sidebar. STILLS, MOVING IMAGES, INFO, stills project pages, and moving-image project pages should all sit within this same fixed-sidebar layout system.
+Main page content scrolls vertically to the right of the fixed sidebar. WORK, INFO and project pages should all sit within this same fixed-sidebar layout system.
 
-STILLS remains the homepage. MOVING IMAGES should follow the same page/index logic as STILLS, using collection-derived project entries and intentional sequencing rather than a separate hard-coded page structure.
+WORK is the homepage. It lists every project from the content collection, sorted by `sortOrder`; moving-image projects show a looping muted preview video.
 
 ## Content Rules
 

@@ -4,7 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectMasonryGallery from "../../components/ProjectMasonryGallery.astro";
 
 export async function getStaticPaths() {
-  const projects = await getCollection("projects", ({ data }) => data.category === "stills");
+  const projects = await getCollection("projects");
 
   return projects.map((project) => ({
     params: { slug: project.data.slug },
@@ -13,7 +13,11 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, year, client, credits, images } = project.data;
+const { title, year, client, credits, images, videos } = project.data;
+const primaryVideo = videos?.[0];
+const embedUrl = primaryVideo?.streamUrl;
+const videoUrl = primaryVideo?.fullVideoUrl ?? primaryVideo?.previewUrl;
+const posterImage = primaryVideo?.posterImage;
 ---
 
 <BaseLayout title={`${title} | Albert Biney`}>
@@ -38,7 +42,27 @@ const { title, year, client, credits, images } = project.data;
       )}
     </header>
 
-    <ProjectMasonryGallery images={images} projectTitle={title} />
+    {embedUrl && (
+      <div class="project-video">
+        <iframe
+          src={embedUrl}
+          title={primaryVideo?.title ?? `${title} video`}
+          loading="lazy"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+          allowfullscreen
+        ></iframe>
+      </div>
+    )}
+
+    {!embedUrl && videoUrl && (
+      <div class="project-video">
+        <video controls playsinline preload="metadata" poster={posterImage}>
+          <source src={videoUrl} />
+        </video>
+      </div>
+    )}
+
+    {images.length > 0 && <ProjectMasonryGallery images={images} projectTitle={title} />}
   </article>
 </BaseLayout>
 
@@ -77,6 +101,20 @@ const { title, year, client, credits, images } = project.data;
 
   .project-credits dt {
     color: var(--muted);
+  }
+
+  .project-video {
+    max-width: 960px;
+    margin-bottom: 32px;
+  }
+
+  .project-video iframe,
+  .project-video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: var(--color-text);
   }
 
   @media (max-width: 720px) {

@@ -2,17 +2,39 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const projects = (await getCollection("projects", ({ data }) => data.category === "stills")).sort(
-  (a, b) => a.data.sortOrder - b.data.sortOrder
-);
+const projects = (await getCollection("projects"))
+  .sort((a, b) => a.data.sortOrder - b.data.sortOrder)
+  .map((project) => {
+    const video = project.data.videos?.[0];
+
+    return {
+      project,
+      previewImage: video?.posterImage ?? project.data.coverImage,
+      videoUrl: video?.previewUrl ?? video?.fullVideoUrl,
+    };
+  });
 ---
 
 <BaseLayout title="Albert Biney">
-  <section class="stills-index" aria-label="Stills projects">
+  <section class="work-index" aria-label="Work">
     {
-      projects.map((project) => (
+      projects.map(({ project, previewImage, videoUrl }) => (
         <a class="project-card" href={`/work/${project.data.slug}`} aria-label={`View ${project.data.title}`}>
-          <img src={project.data.coverImage} alt={project.data.title} loading="lazy" />
+          {videoUrl ? (
+            <video
+              class="project-card__media"
+              src={videoUrl}
+              poster={previewImage}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label={project.data.title}
+            />
+          ) : (
+            <img class="project-card__media" src={previewImage} alt={project.data.title} loading="lazy" />
+          )}
           <span class="project-card__title">{project.data.title}</span>
         </a>
       ))
@@ -21,7 +43,7 @@ const projects = (await getCollection("projects", ({ data }) => data.category ==
 </BaseLayout>
 
 <style>
-  .stills-index {
+  .work-index {
     column-count: 3;
     column-gap: 12px;
     max-width: 1280px;
@@ -39,7 +61,7 @@ const projects = (await getCollection("projects", ({ data }) => data.category ==
     background: var(--color-text);
   }
 
-  .project-card img {
+  .project-card__media {
     display: block;
     width: 100%;
     height: auto;
@@ -82,7 +104,7 @@ const projects = (await getCollection("projects", ({ data }) => data.category ==
   }
 
   @media (max-width: 768px) {
-    .stills-index {
+    .work-index {
       column-count: 2;
       column-gap: 8px;
       padding: 16px var(--space-4) 64px;
@@ -98,7 +120,7 @@ const projects = (await getCollection("projects", ({ data }) => data.category ==
   }
 
   @media (max-width: 720px) {
-    .stills-index {
+    .work-index {
       padding-top: var(--space-4);
     }
 
@@ -113,7 +135,7 @@ const projects = (await getCollection("projects", ({ data }) => data.category ==
   }
 
   @media (max-width: 300px) {
-    .stills-index {
+    .work-index {
       column-count: 1;
     }
   }
