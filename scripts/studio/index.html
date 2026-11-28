@@ -70,6 +70,9 @@
   .viewer button { position: fixed; background: none; border: 0; color: #fff; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 8px; }
   .viewer button:hover { background: none; color: #fff; text-decoration: underline; }
   .viewer .close { top: 16px; right: 20px; }
+  .viewer .pick { top: 16px; left: 20px; }
+  .viewer .pick[aria-pressed="true"] { background: #fff; color: #000; }
+  .viewer .pick[aria-pressed="true"]:hover { background: #fff; color: #000; }
   .viewer .prev { left: 16px; top: 50%; transform: translateY(-50%); }
   .viewer .next { right: 16px; top: 50%; transform: translateY(-50%); }
 
@@ -95,7 +98,7 @@
     <input type="file" accept="image/*,video/*" multiple id="file-input">
     Drop images or videos here, or click to choose. New items go to the top of the Work page.
   </label>
-  <p class="hint" style="margin:10px 0 0">Click an item to see it full size. Tick the box on an item to select it (shift-click a second box to select everything in between, or ⌘/Ctrl-click an item). Drag items, or use the arrows, to set their order on the site; dragging a selected item moves the whole selection. The text under each item is its description for screen readers and search engines. Changes save automatically.</p>
+  <p class="hint" style="margin:10px 0 0">Click an item to see it full size, where Select (or the S key) selects it. Tick the box on an item to select it (shift-click a second box to select everything in between, or ⌘/Ctrl-click an item). Drag items, or use the arrows, to set their order on the site; dragging a selected item moves the whole selection. The text under each item is its description for screen readers and search engines. Changes save automatically.</p>
   <div class="selection" id="selection" role="region" aria-label="Selected items">
     <strong id="selection-count"></strong>
     <button data-bulk="start">Move to start</button>
@@ -112,6 +115,7 @@
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Full size view" hidden>
   <button class="close" id="viewer-close">Close (Esc)</button>
+  <button class="pick" id="viewer-pick" aria-pressed="false"></button>
   <button class="prev" id="viewer-prev" aria-label="Previous item">◀ Prev</button>
   <div class="stage" id="viewer-stage"></div>
   <button class="next" id="viewer-next" aria-label="Next item">Next ▶</button>
@@ -285,8 +289,23 @@
     caption.className = "caption";
     caption.innerHTML = `${index + 1} of ${state.items.length}${item.alt ? ` · ${esc(item.alt)}` : ""} · <a href="${esc(item.src)}" target="_blank" rel="noopener">Open original file</a>`;
     stage.append(caption);
-    $("#viewer").hidden = false;
-    $("#viewer-close").focus();
+    updatePick();
+    if ($("#viewer").hidden) {
+      $("#viewer").hidden = false;
+      $("#viewer-close").focus();
+    }
+  }
+
+  function updatePick() {
+    const on = state.selected.has(state.items[state.viewing].id);
+    const count = state.selected.size;
+    $("#viewer-pick").setAttribute("aria-pressed", String(on));
+    $("#viewer-pick").textContent = `${on ? "☑ Selected" : "☐ Select"} (S)${count ? ` · ${count} selected` : ""}`;
+  }
+
+  function pickViewing() {
+    toggleSelect(state.viewing);
+    updatePick();
   }
 
   function closeViewer() {
@@ -302,6 +321,7 @@
     showViewer((state.viewing + direction + state.items.length) % state.items.length);
   };
   $("#viewer-close").addEventListener("click", closeViewer);
+  $("#viewer-pick").addEventListener("click", pickViewing);
   $("#viewer-prev").addEventListener("click", () => step(-1));
   $("#viewer-next").addEventListener("click", () => step(1));
   $("#viewer").addEventListener("click", (event) => { if (event.target.id === "viewer") closeViewer(); });
@@ -310,6 +330,7 @@
       if (event.key === "Escape") closeViewer();
       if (event.key === "ArrowRight") step(1);
       if (event.key === "ArrowLeft") step(-1);
+      if (event.key.toLowerCase() === "s" && !event.metaKey && !event.ctrlKey) pickViewing();
       return;
     }
     if (event.key === "Escape" && state.selected.size && !event.target.closest("input")) {
