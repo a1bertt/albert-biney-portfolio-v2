@@ -39,13 +39,13 @@ Maintain these public routes:
 
 The old `/moving-images` and `/work/[slug]` project routes redirect to `/` (see `astro.config.mjs`).
 
-Keep navigation labels concise and uppercase: `WORK`, `INFO`.
+Keep navigation labels concise and uppercase. The only nav link is `INFO`; `ALBERT BINEY` links to the Work page.
 
 ## Layout Direction
 
 Use a fixed left-side vertical navigation system, similar in structure to the Aitor Sola reference. Do not use a top horizontal navbar.
 
-`ALBERT BINEY` should sit at the top left as the site identity. The primary page links should sit vertically below the identity on the left side. Social or contact links may sit near the lower left when useful.
+`ALBERT BINEY` should sit at the top left as the site identity. It links to the Work page (there is no separate WORK link). `INFO` sits in the bottom-left corner of the sidebar. Email and Instagram live on the INFO page, not in the sidebar.
 
 Main page content scrolls vertically to the right of the fixed sidebar. WORK and INFO should both sit within this same fixed-sidebar layout system.
 
