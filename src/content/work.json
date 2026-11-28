@@ -44,12 +44,6 @@
     "alt": "Papa, image 6"
   },
   {
-    "id": "papa-07",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/papa/proxies/09.jpg",
-    "alt": "Papa, image 7"
-  },
-  {
     "id": "ayak-01",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/ayak/proxies/Ayak04A-edit.jpg",
@@ -80,40 +74,16 @@
     "alt": "Ayak, image 5"
   },
   {
-    "id": "ayak-06",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/ayak/proxies/IMG_4545-edit.jpg",
-    "alt": "Ayak, image 6"
-  },
-  {
     "id": "ayak-07",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/ayak/proxies/IMG_4583-edit.jpg",
     "alt": "Ayak, image 7"
   },
   {
-    "id": "ayak-08",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/ayak/proxies/IMG_4588-edit.jpg",
-    "alt": "Ayak, image 8"
-  },
-  {
     "id": "ayak-09",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/ayak/proxies/IMG_4707-edit.jpg",
     "alt": "Ayak, image 9"
-  },
-  {
-    "id": "ayak-10",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/ayak/proxies/IMG_4718-edit.jpg",
-    "alt": "Ayak, image 10"
-  },
-  {
-    "id": "ayak-11",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/ayak/proxies/IMG_4719-edit.jpg",
-    "alt": "Ayak, image 11"
   },
   {
     "id": "ayak-12",
@@ -134,12 +104,6 @@
     "alt": "Ayak, image 14"
   },
   {
-    "id": "ayak-15",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/ayak/proxies/IMG_4786-edit.jpg",
-    "alt": "Ayak, image 15"
-  },
-  {
     "id": "ayak-16",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/ayak/proxies/IMG_4788-edit.jpg",
@@ -156,12 +120,6 @@
     "type": "image",
     "src": "https://media.albertbiney.com/stills/ayak/proxies/IMG_4813-edit.jpg",
     "alt": "Ayak, image 18"
-  },
-  {
-    "id": "ayak-19",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/ayak/proxies/IMG_4814-edit.jpg",
-    "alt": "Ayak, image 19"
   },
   {
     "id": "caleb-01",
@@ -182,112 +140,16 @@
     "alt": "Caleb, image 3"
   },
   {
-    "id": "caleb-04",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/caleb/proxies/IMG_4851-edit%201.jpg",
-    "alt": "Caleb, image 4"
-  },
-  {
     "id": "caleb-05",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/caleb/proxies/IMG_4855-edit.jpg",
     "alt": "Caleb, image 5"
   },
   {
-    "id": "caleb-06",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/caleb/proxies/IMG_4863-edit.jpg",
-    "alt": "Caleb, image 6"
-  },
-  {
     "id": "caleb-07",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/caleb/proxies/IMG_4876-edit.jpg",
     "alt": "Caleb, image 7"
-  },
-  {
-    "id": "caleb-08",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/caleb/proxies/IMG_4880-edit.jpg",
-    "alt": "Caleb, image 8"
-  },
-  {
-    "id": "caleb-09",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/caleb/proxies/IMG_4884-edit%201.jpg",
-    "alt": "Caleb, image 9"
-  },
-  {
-    "id": "caleb-10",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/caleb/proxies/IMG_4886-edit.jpg",
-    "alt": "Caleb, image 10"
-  },
-  {
-    "id": "caleb-11",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/caleb/proxies/IMG_4908-edit.jpg",
-    "alt": "Caleb, image 11"
-  },
-  {
-    "id": "caleb-12",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/caleb/proxies/IMG_4931-edit%202.jpg",
-    "alt": "Caleb, image 12"
-  },
-  {
-    "id": "caleb-13",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/caleb/proxies/IMG_4971-edit.jpg",
-    "alt": "Caleb, image 13"
-  },
-  {
-    "id": "chichi-01",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/chichi/proxies/ChiChi01-edit.jpg",
-    "alt": "ChiChi, image 1"
-  },
-  {
-    "id": "chichi-02",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/chichi/proxies/ChiChi03-edit.jpg",
-    "alt": "ChiChi, image 2"
-  },
-  {
-    "id": "chichi-03",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/chichi/proxies/IMG_3750-edit%201.jpg",
-    "alt": "ChiChi, image 3"
-  },
-  {
-    "id": "chichi-04",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/chichi/proxies/IMG_3798-edit.jpg",
-    "alt": "ChiChi, image 4"
-  },
-  {
-    "id": "chichi-05",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/chichi/proxies/IMG_3940-edit.jpg",
-    "alt": "ChiChi, image 5"
-  },
-  {
-    "id": "chichi-06",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/chichi/proxies/IMG_3968-edit.jpg",
-    "alt": "ChiChi, image 6"
-  },
-  {
-    "id": "chichi-07",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/chichi/proxies/IMG_3988-edit.jpg",
-    "alt": "ChiChi, image 7"
-  },
-  {
-    "id": "chichi-08",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/chichi/proxies/IMG_3990-edit.jpg",
-    "alt": "ChiChi, image 8"
   },
   {
     "id": "chichi-09",
@@ -300,24 +162,6 @@
     "type": "image",
     "src": "https://media.albertbiney.com/stills/chichi/proxies/IMG_4031-edit.jpg",
     "alt": "ChiChi, image 10"
-  },
-  {
-    "id": "chichi-11",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/chichi/proxies/IMG_4052-edit.jpg",
-    "alt": "ChiChi, image 11"
-  },
-  {
-    "id": "chichi-12",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/chichi/proxies/IMG_4062-edit%201.jpg",
-    "alt": "ChiChi, image 12"
-  },
-  {
-    "id": "kiara-01",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/kiara/proxies/IMG_4095-edit%201.jpg",
-    "alt": "Kiara, image 1"
   },
   {
     "id": "kiara-02",
@@ -338,52 +182,10 @@
     "alt": "Kiara, image 4"
   },
   {
-    "id": "kiara-05",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/kiara/proxies/IMG_4181-edit%201.jpg",
-    "alt": "Kiara, image 5"
-  },
-  {
-    "id": "kiara-06",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/kiara/proxies/IMG_4191-edit%201.jpg",
-    "alt": "Kiara, image 6"
-  },
-  {
-    "id": "kiara-07",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/kiara/proxies/IMG_4239-edit.jpg",
-    "alt": "Kiara, image 7"
-  },
-  {
-    "id": "kiara-08",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/kiara/proxies/IMG_4241-edit.jpg",
-    "alt": "Kiara, image 8"
-  },
-  {
     "id": "kiara-09",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/kiara/proxies/IMG_4242-edit.jpg",
     "alt": "Kiara, image 9"
-  },
-  {
-    "id": "kiara-10",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/kiara/proxies/IMG_4259-edit.jpg",
-    "alt": "Kiara, image 10"
-  },
-  {
-    "id": "kiara-11",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/kiara/proxies/IMG_4266-edit.jpg",
-    "alt": "Kiara, image 11"
-  },
-  {
-    "id": "kiara-12",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/kiara/proxies/Kiara02-edit.jpg",
-    "alt": "Kiara, image 12"
   },
   {
     "id": "kiara-13",
@@ -404,46 +206,10 @@
     "alt": "Kiara, image 15"
   },
   {
-    "id": "malachi-01",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/malachi/proxies/IMG_5491-edit.jpg",
-    "alt": "Malachi, image 1"
-  },
-  {
-    "id": "malachi-02",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/malachi/proxies/IMG_5515-edit.jpg",
-    "alt": "Malachi, image 2"
-  },
-  {
-    "id": "malachi-03",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/malachi/proxies/IMG_5533-edit.jpg",
-    "alt": "Malachi, image 3"
-  },
-  {
     "id": "malachi-04",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/malachi/proxies/IMG_5535-edit.jpg",
     "alt": "Malachi, image 4"
-  },
-  {
-    "id": "malachi-05",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/malachi/proxies/IMG_5536-edit.jpg",
-    "alt": "Malachi, image 5"
-  },
-  {
-    "id": "malachi-06",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/malachi/proxies/IMG_5545-edit.jpg",
-    "alt": "Malachi, image 6"
-  },
-  {
-    "id": "malachi-07",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/malachi/proxies/IMG_5565-edit.jpg",
-    "alt": "Malachi, image 7"
   },
   {
     "id": "malachi-08",
@@ -452,82 +218,10 @@
     "alt": "Malachi, image 8"
   },
   {
-    "id": "malachi-09",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/malachi/proxies/IMG_5570-edit.jpg",
-    "alt": "Malachi, image 9"
-  },
-  {
-    "id": "malachi-10",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/malachi/proxies/IMG_5571-edit.jpg",
-    "alt": "Malachi, image 10"
-  },
-  {
     "id": "malachi-11",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/malachi/proxies/IMG_5582-edit.jpg",
     "alt": "Malachi, image 11"
-  },
-  {
-    "id": "malachi-12",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/malachi/proxies/IMG_5585-edit.jpg",
-    "alt": "Malachi, image 12"
-  },
-  {
-    "id": "maniah-01",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/maniah/proxies/IMG_5276-edit.jpg",
-    "alt": "Maniah, image 1"
-  },
-  {
-    "id": "maniah-02",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/maniah/proxies/IMG_5291-edit.jpg",
-    "alt": "Maniah, image 2"
-  },
-  {
-    "id": "maniah-03",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/maniah/proxies/IMG_5292-edit.jpg",
-    "alt": "Maniah, image 3"
-  },
-  {
-    "id": "maniah-04",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/maniah/proxies/IMG_5301-edit.jpg",
-    "alt": "Maniah, image 4"
-  },
-  {
-    "id": "maniah-05",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/maniah/proxies/IMG_5306-edit.jpg",
-    "alt": "Maniah, image 5"
-  },
-  {
-    "id": "maniah-06",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/maniah/proxies/IMG_5338-edit.jpg",
-    "alt": "Maniah, image 6"
-  },
-  {
-    "id": "maniah-07",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/maniah/proxies/IMG_5355-edit.jpg",
-    "alt": "Maniah, image 7"
-  },
-  {
-    "id": "maniah-08",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/maniah/proxies/IMG_5387-edit.jpg",
-    "alt": "Maniah, image 8"
-  },
-  {
-    "id": "maniah-09",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/maniah/proxies/IMG_5421-edit.jpg",
-    "alt": "Maniah, image 9"
   },
   {
     "id": "maniah-10",
@@ -540,78 +234,6 @@
     "type": "image",
     "src": "https://media.albertbiney.com/stills/maniah/proxies/IMG_5430-edit.jpg",
     "alt": "Maniah, image 11"
-  },
-  {
-    "id": "maniah-12",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/maniah/proxies/IMG_5447-edit.jpg",
-    "alt": "Maniah, image 12"
-  },
-  {
-    "id": "maniah-13",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/maniah/proxies/Maniah02-edit.jpg",
-    "alt": "Maniah, image 13"
-  },
-  {
-    "id": "maniah-14",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/maniah/proxies/Maniah03-edit.jpg",
-    "alt": "Maniah, image 14"
-  },
-  {
-    "id": "maniah-15",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/maniah/proxies/Maniah04-edit%201.jpg",
-    "alt": "Maniah, image 15"
-  },
-  {
-    "id": "sagar-01",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/sagar/proxies/IMG_5103-edit.jpg",
-    "alt": "Sagar, image 1"
-  },
-  {
-    "id": "sagar-02",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/sagar/proxies/IMG_5109-edit.jpg",
-    "alt": "Sagar, image 2"
-  },
-  {
-    "id": "sagar-03",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/sagar/proxies/IMG_5244-edit.jpg",
-    "alt": "Sagar, image 3"
-  },
-  {
-    "id": "sagar-04",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/sagar/proxies/IMG_5245-edit.jpg",
-    "alt": "Sagar, image 4"
-  },
-  {
-    "id": "sagar-05",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/sagar/proxies/IMG_5257-edit.jpg",
-    "alt": "Sagar, image 5"
-  },
-  {
-    "id": "sagar-06",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/sagar/proxies/Sagar02-edit.jpg",
-    "alt": "Sagar, image 6"
-  },
-  {
-    "id": "sagar-07",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/sagar/proxies/Sagar03-edit.jpg",
-    "alt": "Sagar, image 7"
-  },
-  {
-    "id": "sagar-08",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/sagar/proxies/Sagar05-edit.jpg",
-    "alt": "Sagar, image 8"
   },
   {
     "id": "sagar-09",
@@ -632,58 +254,10 @@
     "alt": "Oly, image 2"
   },
   {
-    "id": "xavier-01",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/xavier/proxies/IMG_5628-edit.jpg",
-    "alt": "Xavier, image 1"
-  },
-  {
-    "id": "xavier-02",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/xavier/proxies/IMG_5629-edit.jpg",
-    "alt": "Xavier, image 2"
-  },
-  {
-    "id": "xavier-03",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/xavier/proxies/IMG_5643-edit.jpg",
-    "alt": "Xavier, image 3"
-  },
-  {
-    "id": "xavier-04",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/xavier/proxies/IMG_5644-edit.jpg",
-    "alt": "Xavier, image 4"
-  },
-  {
     "id": "xavier-05",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/xavier/proxies/IMG_5663-edit.jpg",
     "alt": "Xavier, image 5"
-  },
-  {
-    "id": "xavier-06",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/xavier/proxies/IMG_5669-edit.jpg",
-    "alt": "Xavier, image 6"
-  },
-  {
-    "id": "xavier-07",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/xavier/proxies/IMG_5682-edit.jpg",
-    "alt": "Xavier, image 7"
-  },
-  {
-    "id": "xavier-08",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/xavier/proxies/IMG_5694-edit.jpg",
-    "alt": "Xavier, image 8"
-  },
-  {
-    "id": "xavier-09",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/xavier/proxies/IMG_5721-edit.jpg",
-    "alt": "Xavier, image 9"
   },
   {
     "id": "xavier-10",
@@ -692,22 +266,10 @@
     "alt": "Xavier, image 10"
   },
   {
-    "id": "xavier-11",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/xavier/proxies/IMG_5740-edit.jpg",
-    "alt": "Xavier, image 11"
-  },
-  {
     "id": "xavier-12",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/xavier/proxies/IMG_5771-edit.jpg",
     "alt": "Xavier, image 12"
-  },
-  {
-    "id": "xavier-13",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/xavier/proxies/IMG_5784-edit%201.jpg",
-    "alt": "Xavier, image 13"
   },
   {
     "id": "amaira-video",
@@ -772,34 +334,10 @@
     "alt": "Zikry, image 4"
   },
   {
-    "id": "zikry-05",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/zikry/proxies/05.jpg",
-    "alt": "Zikry, image 5"
-  },
-  {
     "id": "zikry-06",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/zikry/proxies/06.jpg",
     "alt": "Zikry, image 6"
-  },
-  {
-    "id": "zikry-07",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/zikry/proxies/07.jpg",
-    "alt": "Zikry, image 7"
-  },
-  {
-    "id": "zikry-08",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/zikry/proxies/08.jpg",
-    "alt": "Zikry, image 8"
-  },
-  {
-    "id": "zikry-09",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/zikry/proxies/14.jpg",
-    "alt": "Zikry, image 9"
   },
   {
     "id": "zikry-10",
@@ -814,22 +352,10 @@
     "alt": "Isaac, image 1"
   },
   {
-    "id": "isaac-02",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/isaac/proxies/02.jpg",
-    "alt": "Isaac, image 2"
-  },
-  {
     "id": "isaac-03",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/isaac/proxies/03.jpg",
     "alt": "Isaac, image 3"
-  },
-  {
-    "id": "isaac-04",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/isaac/proxies/04.jpg",
-    "alt": "Isaac, image 4"
   },
   {
     "id": "isaac-05",
@@ -838,22 +364,10 @@
     "alt": "Isaac, image 5"
   },
   {
-    "id": "jen-01",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/jen/proxies/01.jpg",
-    "alt": "Jen, image 1"
-  },
-  {
     "id": "jen-02",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/jen/proxies/02.jpg",
     "alt": "Jen, image 2"
-  },
-  {
-    "id": "jen-03",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/jen/proxies/03.jpg",
-    "alt": "Jen, image 3"
   },
   {
     "id": "samiswa-01",
@@ -868,22 +382,10 @@
     "alt": "Samiswa, image 2"
   },
   {
-    "id": "samiswa-03",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/samiswa/proxies/03.jpg",
-    "alt": "Samiswa, image 3"
-  },
-  {
     "id": "samiswa-04",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/samiswa/proxies/04.jpg",
     "alt": "Samiswa, image 4"
-  },
-  {
-    "id": "samiswa-05",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/samiswa/proxies/05.jpg",
-    "alt": "Samiswa, image 5"
   },
   {
     "id": "annabella-01",
@@ -908,12 +410,6 @@
     "type": "image",
     "src": "https://media.albertbiney.com/stills/annabella/proxies/04.jpg",
     "alt": "Annabella, image 4"
-  },
-  {
-    "id": "annabella-05",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/annabella/proxies/05.jpg",
-    "alt": "Annabella, image 5"
   },
   {
     "id": "eunsol-01",
@@ -952,21 +448,9 @@
     "alt": "Kunle, image 1"
   },
   {
-    "id": "kunle-02",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/kunle/proxies/03.jpg",
-    "alt": "Kunle, image 2"
-  },
-  {
     "id": "kunle-03",
     "type": "image",
     "src": "https://media.albertbiney.com/stills/kunle/proxies/05.jpg",
     "alt": "Kunle, image 3"
-  },
-  {
-    "id": "kunle-04",
-    "type": "image",
-    "src": "https://media.albertbiney.com/stills/kunle/proxies/06.jpg",
-    "alt": "Kunle, image 4"
   }
 ]
