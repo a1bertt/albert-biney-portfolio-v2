@@ -199,8 +199,14 @@ const { items } = Astro.props;
 
   .work-grid {
     --work-gutter: clamp(16px, 2vw, 40px);
-    column-count: 3;
+    column-count: 2;
     column-gap: var(--work-gutter);
+  }
+
+  @media (min-width: 1500px) {
+    .work-grid {
+      column-count: 3;
+    }
   }
 
   .work-item {
