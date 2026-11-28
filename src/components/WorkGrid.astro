@@ -198,7 +198,7 @@ const { items } = Astro.props;
   }
 
   .work-grid {
-    --work-gutter: clamp(16px, 2vw, 40px);
+    --work-gutter: 6px;
     column-count: 2;
     column-gap: var(--work-gutter);
   }
@@ -303,11 +303,6 @@ const { items } = Astro.props;
   @media (max-width: 768px) {
     .work-grid {
       column-count: 2;
-      column-gap: 8px;
-    }
-
-    .work-item {
-      margin-bottom: 8px;
     }
   }
 
