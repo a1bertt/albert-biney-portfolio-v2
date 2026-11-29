@@ -4,14 +4,14 @@
 
 This repository is the Astro implementation of Albert Biney's portfolio platform: a minimal, editorial, image-first photography website for stills and moving-image work. The site should feel restrained, precise, and visually confident, with the interface acting as a quiet frame for the work rather than a decorative brand layer.
 
-The homepage is the stills index. There is no separate marketing landing page in V1.
+The homepage is the WORK page: every image and video on the site, shown together in one grid. There are no project pages. There is no separate marketing landing page in V1.
 
 ## Tech Stack
 
 - Astro
 - TypeScript
 - Astro content collections
-- Markdown/MDX project content
+- A JSON content collection for Work items
 - Custom CSS only
 
 Do not add Tailwind CSS. Do not introduce utility-first CSS frameworks, component CSS frameworks, or generated design-system packages unless explicitly requested.
@@ -21,7 +21,8 @@ Do not add Tailwind CSS. Do not introduce utility-first CSS frameworks, componen
 - `src/pages/` contains route files.
 - `src/layouts/BaseLayout.astro` contains the shared page shell, metadata defaults, fixed left-side navigation, and main content frame.
 - `src/content.config.ts` defines Astro content collections.
-- `src/content/projects/` contains project entries as Markdown or MDX.
+- `src/content/work.json` lists every Work item (image or video). The site shows them in random order; file order is the fallback without JavaScript.
+- `scripts/studio/` is the local Work Studio CMS (`npm run dev:studio`, see `docs/work-studio.md`).
 - `src/styles/` contains global styling and design tokens.
 - `src/types/` contains shared TypeScript types.
 - `docs/design-specification.md` is the source of truth for visual direction and product intent.
@@ -33,33 +34,30 @@ Use lowercase hyphenated names for new files and folders.
 
 Maintain these public routes:
 
-- `/` for the STILLS index and homepage
-- `/moving-images` for the moving-image index
+- `/` for the WORK page and homepage (every image and video)
 - `/info` for biography, contact, and professional context
-- `/work/[slug]` for stills project pages
-- `/moving-images/[slug]` for moving-image project pages
 
-Keep navigation labels concise and uppercase: `STILLS`, `MOVING IMAGES`, `INFO`.
+The old `/moving-images` and `/work/[slug]` project routes redirect to `/` (see `astro.config.mjs`).
+
+Keep navigation labels concise and uppercase. The only nav link is `INFO`; `ALBERT BINEY` links to the Work page.
 
 ## Layout Direction
 
 Use a fixed left-side vertical navigation system, similar in structure to the Aitor Sola reference. Do not use a top horizontal navbar.
 
-`ALBERT BINEY` should sit at the top left as the site identity. The primary page links should sit vertically below the identity on the left side. Social or contact links may sit near the lower left when useful.
+`ALBERT BINEY` should sit at the top left as the site identity. It links to the Work page (there is no separate WORK link). `INFO` sits in the bottom-left corner of the sidebar. Email and Instagram live on the INFO page, not in the sidebar.
 
-Main page content scrolls vertically to the right of the fixed sidebar. STILLS, MOVING IMAGES, INFO, stills project pages, and moving-image project pages should all sit within this same fixed-sidebar layout system.
+Main page content scrolls vertically to the right of the fixed sidebar. WORK and INFO should both sit within this same fixed-sidebar layout system.
 
-STILLS remains the homepage. MOVING IMAGES should follow the same page/index logic as STILLS, using collection-derived project entries and intentional sequencing rather than a separate hard-coded page structure.
+WORK is the homepage. It shows every item from `src/content/work.json`, shuffled into a random order on each visit (file order without JavaScript), with no nesting: images open in a viewer, and videos play a muted loop in the grid and open full in the viewer.
 
 ## Content Rules
 
-Use Astro content collections for project data. Project content belongs in Markdown or MDX files under `src/content/projects/`, validated by `src/content.config.ts`.
+Use the `work` content collection for Work data. Each item in `src/content/work.json` is an image (`id`, `type: "image"`, `src`, `alt`) or a video (`id`, `type: "video"`, `src`, optional `preview`, `poster`, `alt`), validated by `src/content.config.ts`. Do not reintroduce projects, categories or nested media.
 
-Do not hard-code project lists directly in page components when they can be derived from content collections.
+Do not hard-code item lists in page components; derive them from the collection. Array order is the studio's editing order and the no-JavaScript fallback; the live grid is shuffled.
 
-Project data should include route-friendly slugs, titles, year, category, sort order, cover media, image/video URLs, SEO metadata where available, and optional client/credits. Optional fields must not render empty labels.
-
-Use `sortOrder` to control project sequencing and homepage rhythm. Lower numbers appear earlier.
+Prefer editing Work through the studio (`npm run dev:studio`).
 
 ## Visual Direction
 
@@ -91,16 +89,9 @@ Do not use Cormorant Garamond for navigation or large blocks of body text. Typog
 
 ## Media Rules
 
-For V1, serve portfolio media locally from `public/media/` using direct `/media/...` paths in content collection entries.
+Cloudflare R2 is the source of truth for media, served from `https://media.albertbiney.com`. New Work media goes in the flat `work/` folder (the studio does this); older items still point at `stills/` and `moving-images/`. See `docs/future-r2-migration.md` and `docs/work-studio.md`.
 
-Use this folder structure so a future R2 migration does not require reorganizing content:
-
-- `public/images/stills/[project-slug]/cover.jpg`
-- `public/images/stills/[project-slug]/01.jpg`
-- `public/media/moving/[project-slug]/cover.jpg`
-- `public/media/moving/[project-slug]/thumbnail.jpg`
-
-Do not add image loaders, path generators, CDN wrappers, media host environment variables, or media service abstractions for V1.
+Do not add image loaders, path generators, CDN wrappers, media host environment variables, or media service abstractions.
 
 All meaningful images need descriptive alt text. Use empty alt text only for genuinely decorative imagery.
 

@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Studio</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #000000;
+    --muted: #686868;
+    --line: #e4e4e4;
+    --soft: #f5f5f5;
+    --danger: #a40000;
+    --font: "Proxima Nova", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--font); }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; background: var(--bg); border: 1px solid var(--line); padding: 3px 8px; letter-spacing: .06em; text-transform: uppercase; font-size: 10px; }
+  button:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+  button:disabled { opacity: .35; cursor: default; background: var(--bg); color: inherit; border-color: var(--line); }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 20px 32px 16px; }
+  .top { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin: 0; }
+  .hint { color: var(--muted); font-size: 12px; }
+  .status { font-size: 12px; color: var(--muted); }
+  .status.bad { color: var(--danger); }
+  .saved { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+  .drop { display: block; border: 1px dashed var(--muted); padding: 18px; text-align: center; color: var(--muted); margin-top: 14px; cursor: pointer; }
+  .drop.over { border-color: var(--text); color: var(--text); background: var(--soft); }
+  .drop input { display: none; }
+
+  main { padding: 20px 32px 80px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .tile { position: relative; background: var(--soft); display: flex; flex-direction: column; }
+  .tile.dragging { opacity: .35; }
+  .tile.drop-target { outline: 2px solid var(--text); }
+  .tile .media { position: relative; cursor: zoom-in; }
+  .tile.selected { outline: 3px solid var(--text); outline-offset: 2px; }
+  .tile .select { position: absolute; top: 4px; left: 4px; display: flex; align-items: center; gap: 4px; background: var(--bg); font-size: 10px; padding: 2px 5px 2px 3px; cursor: pointer; }
+  .tile .select input { margin: 0; cursor: pointer; }
+  .tile img, .tile video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: var(--line); }
+  .tile .kind { position: absolute; top: 6px; right: 6px; background: var(--text); color: var(--bg); font-size: 10px; padding: 1px 6px; letter-spacing: .08em; text-transform: uppercase; }
+  .tile .alt { border: 0; border-top: 1px solid var(--line); padding: 6px 8px; font-size: 12px; background: var(--bg); width: 100%; }
+  .tile .alt:focus { outline: none; box-shadow: inset 0 0 0 1px var(--text); }
+  .tile .bar { display: flex; gap: 4px; padding: 6px; flex-wrap: wrap; }
+  .tile .bar .remove { margin-left: auto; color: var(--danger); }
+  .tile .bar .remove:hover { background: var(--danger); color: var(--bg); border-color: var(--danger); }
+  .file-button { position: relative; overflow: hidden; display: inline-block; }
+  .file-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .tile.pending { display: grid; place-items: center; aspect-ratio: 4 / 5; color: var(--muted); font-size: 12px; text-align: center; padding: 12px; }
+  .tile.failed { color: var(--danger); }
+
+  .selection { display: none; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding: 8px 10px; background: var(--text); color: var(--bg); font-size: 12px; }
+  .selection.on { display: flex; }
+  .selection button { background: none; color: inherit; border-color: rgba(255,255,255,.5); }
+  .selection button:hover { background: var(--bg); color: var(--text); }
+  .selection .remove-selected { margin-left: auto; }
+
+  .viewer { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; }
+  .viewer[hidden] { display: none; }
+  .viewer .stage { max-width: 86vw; max-height: 82vh; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .viewer img, .viewer video { max-width: 86vw; max-height: 76vh; object-fit: contain; display: block; }
+  .viewer .caption { color: #fff; font-size: 12px; text-align: center; }
+  .viewer .caption a { color: inherit; }
+  .viewer button { position: fixed; background: none; border: 0; color: #fff; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 8px; }
+  .viewer button:hover { background: none; color: #fff; text-decoration: underline; }
+  .viewer .close { top: 16px; right: 20px; }
+  .viewer .pick { top: 16px; left: 20px; }
+  .viewer .pick[aria-pressed="true"] { background: #fff; color: #000; }
+  .viewer .pick[aria-pressed="true"]:hover { background: #fff; color: #000; }
+  .viewer .prev { left: 16px; top: 50%; transform: translateY(-50%); }
+  .viewer .next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+  .toast { position: fixed; right: 20px; bottom: 20px; background: var(--text); color: var(--bg); padding: 10px 14px; font-size: 13px; max-width: 460px; white-space: pre-wrap; z-index: 10; display: flex; gap: 12px; align-items: center; }
+  .toast.error { background: var(--danger); }
+  .toast button { background: none; color: inherit; border-color: currentColor; }
+
+  @media (max-width: 700px) {
+    header, main { padding-left: 16px; padding-right: 16px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Work Studio</h1>
+    <span id="count" class="hint"></span>
+    <span id="status" class="status">Checking upload setup…</span>
+    <span id="saved" class="saved"></span>
+  </div>
+  <label class="drop" id="drop">
+    <input type="file" accept="image/*,video/*" multiple id="file-input">
+    Drop images or videos here, or click to choose. New items go to the top of the Work page.
+  </label>
+  <p class="hint" style="margin:10px 0 0">Click an item to see it full size, where Select (or the S key) selects it. Tick the box on an item to select it (shift-click a second box to select everything in between, or ⌘/Ctrl-click an item). Drag items, or use the arrows, to set their order on the site; dragging a selected item moves the whole selection. The text under each item is its description for screen readers and search engines. Changes save automatically.</p>
+  <div class="selection" id="selection" role="region" aria-label="Selected items">
+    <strong id="selection-count"></strong>
+    <button data-bulk="start">Move to start</button>
+    <button data-bulk="end">Move to end</button>
+    <button data-bulk="all">Select all</button>
+    <button data-bulk="clear">Clear selection</button>
+    <button data-bulk="remove" class="remove-selected">Remove selected</button>
+  </div>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Full size view" hidden>
+  <button class="close" id="viewer-close">Close (Esc)</button>
+  <button class="pick" id="viewer-pick" aria-pressed="false"></button>
+  <button class="prev" id="viewer-prev" aria-label="Previous item">◀ Prev</button>
+  <div class="stage" id="viewer-stage"></div>
+  <button class="next" id="viewer-next" aria-label="Next item">Next ▶</button>
+</div>
+
+<script type="module">
+  const state = { items: [], mediaOrigin: "", uploads: 0, selected: new Set(), anchor: null, viewing: null };
+  const $ = (selector) => document.querySelector(selector);
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  function preview(url) {
+    if (!url) return "";
+    return url.startsWith(state.mediaOrigin + "/") ? `/preview/${url.slice(state.mediaOrigin.length + 1)}` : url;
+  }
+
+  function toast(message, { error = false, action } = {}) {
+    document.querySelectorAll(".toast").forEach((el) => el.remove());
+    const el = document.createElement("div");
+    el.className = `toast${error ? " error" : ""}`;
+    el.append(message);
+    if (action) {
+      const button = document.createElement("button");
+      button.textContent = action.label;
+      button.addEventListener("click", () => { el.remove(); action.run(); });
+      el.append(button);
+    }
+    document.body.append(el);
+    setTimeout(() => el.remove(), error ? 8000 : action ? 6000 : 2500);
+  }
+
+  async function api(method, url, body) {
+    const res = await fetch(url, { method, headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    return data;
+  }
+
+  // ---------- saving ----------
+
+  let saveTimer = null;
+  let saving = Promise.resolve();
+  function save(delay = 0) {
+    clearTimeout(saveTimer);
+    $("#saved").textContent = "Saving…";
+    saveTimer = setTimeout(() => {
+      saving = saving.then(async () => {
+        try {
+          await api("PUT", "/api/items", { items: state.items });
+          $("#saved").textContent = "All changes saved";
+        } catch (error) {
+          $("#saved").textContent = "Not saved";
+          toast(error.message, { error: true });
+        }
+      });
+    }, delay);
+  }
+
+  // ---------- rendering ----------
+
+  function render() {
+    // Drop selections for items that no longer exist.
+    const ids = new Set(state.items.map((item) => item.id));
+    for (const id of state.selected) if (!ids.has(id)) state.selected.delete(id);
+    $("#selection").classList.toggle("on", state.selected.size > 0);
+    $("#selection-count").textContent = `${state.selected.size} selected`;
+    $("#count").textContent = `${state.items.length} items`;
+    const last = state.items.length - 1;
+    $("#grid").innerHTML = `<span id="pending" style="display:contents"></span>` + state.items.map((item, index) => `
+      <div class="tile${state.selected.has(item.id) ? " selected" : ""}" data-index="${index}">
+        <div class="media" draggable="true" data-open="${index}" title="Click to view full size">
+          ${item.type === "video"
+            ? `<video src="${esc(preview(item.preview || item.src))}" poster="${esc(preview(item.poster))}" muted loop playsinline preload="metadata"></video>`
+            : `<img src="${esc(preview(item.src))}" alt="" loading="lazy">`}
+          <label class="select" title="Select"><input type="checkbox" data-select="${index}" ${state.selected.has(item.id) ? "checked" : ""} aria-label="Select item ${index + 1}">${index + 1}</label>
+          ${item.type === "video" ? `<span class="kind">Video</span>` : ""}
+        </div>
+        <input class="alt" type="text" value="${esc(item.alt)}" placeholder="Describe this ${item.type}" aria-label="Description for item ${index + 1}" data-alt="${index}">
+        <div class="bar">
+          <button data-move="${index}" data-to="0" aria-label="Move to start" ${index === 0 ? "disabled" : ""}>⇤</button>
+          <button data-move="${index}" data-to="${index - 1}" aria-label="Move earlier" ${index === 0 ? "disabled" : ""}>◀</button>
+          <button data-move="${index}" data-to="${index + 1}" aria-label="Move later" ${index === last ? "disabled" : ""}>▶</button>
+          ${item.type === "video" ? `<span class="file-button"><button tabindex="-1">${item.preview ? "Change loop" : "Add loop"}</button><input type="file" accept="video/*" data-preview="${index}" aria-label="Upload a shorter preview loop for this video"></span>` : ""}
+          <button class="remove" data-remove="${index}">Remove</button>
+        </div>
+      </div>`).join("");
+    document.querySelectorAll(".tile video").forEach((video) => {
+      video.addEventListener("mouseenter", () => video.play().catch(() => {}));
+      video.addEventListener("mouseleave", () => video.pause());
+    });
+  }
+
+  function move(from, to) {
+    if (to < 0 || to >= state.items.length || from === to) return;
+    const [item] = state.items.splice(from, 1);
+    state.items.splice(to, 0, item);
+    render();
+    save();
+  }
+
+  // Move every selected item, keeping their order, so the block lands where `targetId` was.
+  function moveSelected(targetId, placeAfter) {
+    const moving = state.items.filter((item) => state.selected.has(item.id));
+    const rest = state.items.filter((item) => !state.selected.has(item.id));
+    let at = targetId === null ? (placeAfter ? rest.length : 0) : rest.findIndex((item) => item.id === targetId);
+    if (at < 0) return;
+    if (targetId !== null && placeAfter) at += 1;
+    rest.splice(at, 0, ...moving);
+    state.items = rest;
+    render();
+    save();
+  }
+
+  function removeItems(indexes) {
+    const snapshot = [...state.items];
+    const drop = new Set(indexes);
+    state.items = state.items.filter((_, index) => !drop.has(index));
+    render();
+    save();
+    const label = indexes.length === 1 ? `Removed item ${indexes[0] + 1}.` : `Removed ${indexes.length} items.`;
+    toast(label, { action: { label: "Undo", run: () => { state.items = snapshot; render(); save(); } } });
+  }
+
+  function setSelected(index, on) {
+    const id = state.items[index]?.id;
+    if (!id) return;
+    if (on) state.selected.add(id); else state.selected.delete(id);
+  }
+
+  function toggleSelect(index, { range = false } = {}) {
+    if (range && state.anchor !== null) {
+      const on = true;
+      const [a, b] = [Math.min(state.anchor, index), Math.max(state.anchor, index)];
+      for (let i = a; i <= b; i += 1) setSelected(i, on);
+    } else {
+      setSelected(index, !state.selected.has(state.items[index].id));
+    }
+    state.anchor = index;
+    render();
+  }
+
+  $("#selection").addEventListener("click", (event) => {
+    const action = event.target.closest("[data-bulk]")?.dataset.bulk;
+    if (!action) return;
+    if (action === "clear") { state.selected.clear(); render(); }
+    if (action === "all") { state.items.forEach((item) => state.selected.add(item.id)); render(); }
+    if (action === "start") moveSelected(null, false);
+    if (action === "end") moveSelected(null, true);
+    if (action === "remove") {
+      const indexes = state.items.flatMap((item, index) => (state.selected.has(item.id) ? [index] : []));
+      state.selected.clear();
+      removeItems(indexes);
+    }
+  });
+
+  // ---------- full-size viewer ----------
+
+  function full(url) {
+    // Full-size file: the local copy if it was just uploaded, otherwise the live CDN file.
+    return preview(url);
+  }
+
+  function showViewer(index) {
+    const item = state.items[index];
+    if (!item) return;
+    state.viewing = index;
+    const stage = $("#viewer-stage");
+    stage.innerHTML = item.type === "video"
+      ? `<video src="${esc(full(item.src))}" poster="${esc(full(item.poster))}" controls autoplay playsinline></video>`
+      : `<img src="${esc(full(item.src))}" alt="${esc(item.alt)}">`;
+    const caption = document.createElement("div");
+    caption.className = "caption";
+    caption.innerHTML = `${index + 1} of ${state.items.length}${item.alt ? ` · ${esc(item.alt)}` : ""} · <a href="${esc(item.src)}" target="_blank" rel="noopener">Open original file</a>`;
+    stage.append(caption);
+    updatePick();
+    if ($("#viewer").hidden) {
+      $("#viewer").hidden = false;
+      $("#viewer-close").focus();
+    }
+  }
+
+  function updatePick() {
+    const on = state.selected.has(state.items[state.viewing].id);
+    const count = state.selected.size;
+    $("#viewer-pick").setAttribute("aria-pressed", String(on));
+    $("#viewer-pick").textContent = `${on ? "☑ Selected" : "☐ Select"} (S)${count ? ` · ${count} selected` : ""}`;
+  }
+
+  function pickViewing() {
+    toggleSelect(state.viewing);
+    updatePick();
+  }
+
+  function closeViewer() {
+    const index = state.viewing;
+    state.viewing = null;
+    $("#viewer").hidden = true;
+    $("#viewer-stage").innerHTML = "";
+    document.querySelector(`[data-open="${index}"]`)?.focus();
+  }
+
+  const step = (direction) => {
+    if (state.viewing === null) return;
+    showViewer((state.viewing + direction + state.items.length) % state.items.length);
+  };
+  $("#viewer-close").addEventListener("click", closeViewer);
+  $("#viewer-pick").addEventListener("click", pickViewing);
+  $("#viewer-prev").addEventListener("click", () => step(-1));
+  $("#viewer-next").addEventListener("click", () => step(1));
+  $("#viewer").addEventListener("click", (event) => { if (event.target.id === "viewer") closeViewer(); });
+  document.addEventListener("keydown", (event) => {
+    if (state.viewing !== null) {
+      if (event.key === "Escape") closeViewer();
+      if (event.key === "ArrowRight") step(1);
+      if (event.key === "ArrowLeft") step(-1);
+      if (event.key.toLowerCase() === "s" && !event.metaKey && !event.ctrlKey) pickViewing();
+      return;
+    }
+    if (event.key === "Escape" && state.selected.size && !event.target.closest("input")) {
+      state.selected.clear();
+      render();
+    }
+  });
+
+  $("#grid").addEventListener("click", (event) => {
+    const checkbox = event.target.closest("[data-select]");
+    if (checkbox) {
+      event.preventDefault();
+      toggleSelect(Number(checkbox.dataset.select), { range: event.shiftKey });
+      return;
+    }
+    if (event.target.closest(".select")) return;
+    const media = event.target.closest("[data-open]");
+    if (media) {
+      const index = Number(media.dataset.open);
+      if (event.metaKey || event.ctrlKey || event.shiftKey) toggleSelect(index, { range: event.shiftKey });
+      else showViewer(index);
+      return;
+    }
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.dataset.move !== undefined) move(Number(button.dataset.move), Number(button.dataset.to));
+    if (button.dataset.remove !== undefined) {
+      removeItems([Number(button.dataset.remove)]);
+    }
+  });
+
+  $("#grid").addEventListener("input", (event) => {
+    const input = event.target.closest("[data-alt]");
+    if (!input) return;
+    state.items[Number(input.dataset.alt)].alt = input.value;
+    save(600);
+  });
+
+  $("#grid").addEventListener("change", async (event) => {
+    const input = event.target.closest("[data-preview]");
+    if (!input?.files[0]) return;
+    const item = state.items[Number(input.dataset.preview)];
+    const result = await upload(input.files[0], "preview");
+    if (!result) return;
+    item.preview = result.url;
+    render();
+    save();
+    toast("Preview loop added");
+  });
+
+  // Drag to reorder.
+  let dragIndex = null;
+  $("#grid").addEventListener("dragstart", (event) => {
+    const tile = event.target.closest(".tile[data-index]");
+    if (!tile) return;
+    dragIndex = Number(tile.dataset.index);
+    tile.classList.add("dragging");
+    if (state.selected.has(state.items[dragIndex]?.id)) document.querySelectorAll(".tile.selected").forEach((el) => el.classList.add("dragging"));
+    event.dataTransfer.effectAllowed = "move";
+  });
+  $("#grid").addEventListener("dragover", (event) => {
+    if (dragIndex === null) return;
+    event.preventDefault();
+    document.querySelectorAll(".drop-target").forEach((el) => el.classList.remove("drop-target"));
+    event.target.closest(".tile[data-index]")?.classList.add("drop-target");
+  });
+  $("#grid").addEventListener("drop", (event) => {
+    const tile = event.target.closest(".tile[data-index]");
+    if (dragIndex === null || !tile) return;
+    event.preventDefault();
+    const from = dragIndex;
+    const to = Number(tile.dataset.index);
+    dragIndex = null;
+    const draggedId = state.items[from]?.id;
+    if (state.selected.has(draggedId) && state.selected.size > 1) {
+      const target = state.items[to];
+      if (!target || state.selected.has(target.id)) return render();
+      moveSelected(target.id, to > from);
+    } else {
+      move(from, to);
+    }
+  });
+  $("#grid").addEventListener("dragend", () => {
+    dragIndex = null;
+    document.querySelectorAll(".dragging, .drop-target").forEach((el) => el.classList.remove("dragging", "drop-target"));
+  });
+
+  // ---------- uploads ----------
+
+  function altFromName(name) {
+    const base = name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+    return base ? base.charAt(0).toUpperCase() + base.slice(1) : "";
+  }
+
+  async function upload(file, kind) {
+    const tile = document.createElement("div");
+    tile.className = "tile pending";
+    tile.textContent = `Processing ${file.name}…`;
+    $("#pending")?.append(tile);
+    state.uploads += 1;
+    try {
+      const params = new URLSearchParams({ name: file.name, kind });
+      const res = await fetch(`/api/upload?${params}`, { method: "POST", body: file });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      tile.remove();
+      return data;
+    } catch (error) {
+      tile.classList.add("failed");
+      tile.textContent = `${file.name} failed: ${error.message}`;
+      toast(error.message, { error: true });
+      return null;
+    } finally {
+      state.uploads -= 1;
+    }
+  }
+
+  async function addFiles(files) {
+    // Two at a time; the chosen order is kept and the whole batch goes to the top.
+    const results = new Array(files.length);
+    let next = 0;
+    await Promise.all([0, 1].map(async () => {
+      while (next < files.length) {
+        const index = next++;
+        results[index] = await upload(files[index], "item");
+      }
+    }));
+    const added = results.flatMap((result, index) => {
+      if (!result) return [];
+      const alt = altFromName(files[index].name);
+      return result.type === "video"
+        ? [{ id: result.id, type: "video", src: result.url, poster: result.poster, alt }]
+        : [{ id: result.id, type: "image", src: result.url, alt }];
+    });
+    if (!added.length) return;
+    state.items.unshift(...added);
+    render();
+    save();
+    toast(`Added ${added.length} ${added.length === 1 ? "item" : "items"}. Check the descriptions under each one.`);
+  }
+
+  const drop = $("#drop");
+  const fileInput = $("#file-input");
+  fileInput.addEventListener("change", () => { addFiles([...fileInput.files]); fileInput.value = ""; });
+  drop.addEventListener("dragover", (event) => {
+    if (!event.dataTransfer?.types.includes("Files")) return;
+    event.preventDefault();
+    drop.classList.add("over");
+  });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (event) => {
+    if (!event.dataTransfer?.files.length) return;
+    event.preventDefault();
+    drop.classList.remove("over");
+    addFiles([...event.dataTransfer.files]);
+  });
+
+  window.addEventListener("beforeunload", (event) => { if (state.uploads) event.preventDefault(); });
+
+  api("GET", "/api/status").then((status) => {
+    $("#status").textContent = status.message;
+    $("#status").classList.toggle("bad", !status.ok);
+  }).catch(() => { $("#status").textContent = "Could not check upload setup."; });
+
+  api("GET", "/api/items").then((data) => {
+    state.items = data.items;
+    state.mediaOrigin = data.mediaOrigin;
+    render();
+  }).catch((error) => toast(error.message, { error: true }));
+</script>
+</body>
+</html>

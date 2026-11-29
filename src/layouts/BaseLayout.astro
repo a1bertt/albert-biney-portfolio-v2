@@ -9,8 +9,7 @@ const {
 
 const resolvedOgImage = ogImage ? new URL(ogImage, Astro.site ?? Astro.url).toString() : undefined;
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isStills = currentPath === "/" || currentPath.startsWith("/work/");
-const isMovingImages = currentPath === "/moving-images" || currentPath.startsWith("/moving-images/");
+const isWork = currentPath === "/";
 const isInfo = currentPath === "/info";
 ---
 
@@ -19,6 +18,8 @@ const isInfo = currentPath === "/info";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="https://media.albertbiney.com/site-assets/favicons/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="https://media.albertbiney.com/site-assets/favicons/favicon.ico" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
@@ -31,17 +32,10 @@ const isInfo = currentPath === "/info";
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <aside class="site-sidebar" aria-label="Site navigation">
-      <a href="/" class="site-name">ALBERT BINEY</a>
+      <a href="/" class="site-name" aria-current={isWork ? "page" : undefined}>ALBERT BINEY</a>
 
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/" aria-current={isStills ? "page" : undefined}>STILLS</a>
-        <a href="/moving-images" aria-current={isMovingImages ? "page" : undefined}>MOVING IMAGES</a>
         <a href="/info" aria-current={isInfo ? "page" : undefined}>INFO</a>
-      </nav>
-
-      <nav class="site-utility" aria-label="Social and contact links">
-        <a href=mailto:"albertbineyphoto@gmail.com">Email</a>
-        <a href="https://www.instagram.com/akmvisuals">Instagram</a>
       </nav>
     </aside>
 
