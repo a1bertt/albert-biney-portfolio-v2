@@ -15,12 +15,24 @@ const items: WorkItem[] = (await getCollection("work"))
 <BaseLayout title="Albert Biney">
   <section class="work-index" aria-label="Work">
     <WorkGrid items={items} />
+    <footer class="work-enquiries" id="enquiries">
+      <a href="mailto:albertbineyphoto@gmail.com">Enquiries <span aria-hidden="true">↗</span></a>
+    </footer>
   </section>
 </BaseLayout>
 
 <style>
   .work-index {
     padding: 16px 40px 80px 0;
+  }
+
+  .work-enquiries {
+    margin-top: var(--space-5);
+  }
+
+  .work-enquiries a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   @media (max-width: 720px) {

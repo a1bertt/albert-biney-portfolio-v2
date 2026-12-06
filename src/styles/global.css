@@ -148,6 +148,16 @@ video {
   color: var(--sidebar-text);
 }
 
+@media (min-width: 721px) {
+  .site-sidebar .site-nav--work a {
+    color: var(--sidebar-text);
+  }
+
+  .site-sidebar .site-nav--work a:hover {
+    text-decoration: underline;
+  }
+}
+
 .page-content {
   min-height: 100vh;
 }

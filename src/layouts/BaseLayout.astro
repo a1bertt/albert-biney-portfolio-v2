@@ -3,8 +3,8 @@ import "../styles/global.css";
 
 const {
   title = "Albert Biney",
-  description = "Photographer working across film and digital, focusing on portraiture and fashion.",
-  ogImage,
+  description = "Albert Biney is a Manchester-based photographer and film producer. Available worldwide.",
+  ogImage = "https://media.albertbiney.com/stills/ayak/proxies/IMG_4581-edit.jpg",
 } = Astro.props;
 
 const resolvedOgImage = ogImage ? new URL(ogImage, Astro.site ?? Astro.url).toString() : undefined;
@@ -26,6 +26,7 @@ const isInfo = currentPath === "/info";
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
+    {resolvedOgImage && <meta name="twitter:card" content="summary_large_image" />}
   </head>
 
   <body>
@@ -34,7 +35,7 @@ const isInfo = currentPath === "/info";
     <aside class="site-sidebar" aria-label="Site navigation">
       <a href="/" class="site-name" aria-current={isWork ? "page" : undefined}>ALBERT BINEY</a>
 
-      <nav class="site-nav" aria-label="Main navigation">
+      <nav class:list={["site-nav", { "site-nav--work": isWork }]} aria-label="Main navigation">
         <a href="/info" aria-current={isInfo ? "page" : undefined}>INFO</a>
       </nav>
     </aside>
