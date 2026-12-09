@@ -39,10 +39,16 @@ jobs:
       - name: Build site
         run: npm run build
 
+      # Portfolio media is served from R2. Keep local source media out of Pages.
+      - name: Stage Pages artifact
+        run: |
+          mkdir -p pages-artifact
+          rsync -a --exclude='/images/' --exclude='/moving/' --exclude='.DS_Store' dist/ pages-artifact/
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: pages-artifact
 
   deploy:
     name: Deploy
