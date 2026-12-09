@@ -162,6 +162,24 @@ video {
   min-height: 100vh;
 }
 
+.site-copyright {
+  padding: 0 var(--layout-page-x) var(--space-5);
+  color: var(--muted);
+  font-size: var(--type-nav-size);
+}
+
+@media (min-width: 721px) {
+  .site-copyright--work {
+    padding-inline-start: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .site-copyright--work {
+    padding-inline: var(--space-4);
+  }
+}
+
 @media (max-width: 720px) {
   :root {
     --layout-sidebar-y: 22px;

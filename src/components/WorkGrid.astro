@@ -15,7 +15,7 @@ const { items } = Astro.props;
         <button
           class="work-item"
           type="button"
-          aria-label={`Open ${item.alt}`}
+          aria-label={`${item.type === "video" ? "Watch" : "Open"} ${item.alt}`}
           data-viewer-type={item.type}
           data-viewer-src={item.src}
           data-viewer-alt={item.alt}

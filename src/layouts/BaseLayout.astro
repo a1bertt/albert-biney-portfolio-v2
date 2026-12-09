@@ -42,6 +42,14 @@ const isInfo = currentPath === "/info";
 
     <main id="main-content" class="page-content">
       <slot />
+      <footer class:list={["site-copyright", { "site-copyright--work": isWork }]}>
+        © <span data-copyright-year>{new Date().getUTCFullYear()}</span> Albert Biney. All rights reserved.
+      </footer>
     </main>
   </body>
 </html>
+
+<script>
+  const copyrightYear = document.querySelector("[data-copyright-year]");
+  if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
+</script>
